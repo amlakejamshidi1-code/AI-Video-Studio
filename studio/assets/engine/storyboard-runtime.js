@@ -162,7 +162,8 @@ export async function createStoryboardRuntime({ storyboard, assets, assetBaseUrl
       case "pull_back": camera.position.lerp(new THREE.Vector3(base.x * 1.65, base.y * 1.4, base.z * 1.65), smooth(progress)); break;
       case "orbit": {
         const angle = progress * Math.PI * 1.5;
-        camera.position.set(Math.sin(angle) * base.z, base.y + Math.sin(angle * 0.5) * 0.5, Math.cos(angle) * base.z);
+        const radius = Math.max(4, base.length());
+        camera.position.set(Math.sin(angle) * radius, base.y + Math.sin(angle * 0.5) * 0.5, Math.cos(angle) * radius);
         break;
       }
       case "track": camera.position.x += progress * 2.2; target.x += progress * 1.2; break;
