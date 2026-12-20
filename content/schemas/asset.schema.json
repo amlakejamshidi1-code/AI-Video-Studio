@@ -4,22 +4,126 @@
   "title": "AI Video Studio Asset Manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "assets"],
+  "required": [
+    "schema_version",
+    "assets"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0.0" },
+    "schema_version": {
+      "const": "1.0.0"
+    },
     "assets": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "type", "format", "path", "source", "status"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "format",
+          "path",
+          "source",
+          "status"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-          "type": { "enum": ["model", "texture", "image", "audio", "font", "video"] },
-          "format": { "type": "string", "minLength": 2 },
-          "path": { "type": "string", "minLength": 1 },
-          "source": { "enum": ["sculta", "generated_code", "user", "external"] },
-          "status": { "enum": ["planned", "building", "ready", "failed"] },
-          "metadata": { "type": "object" }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "type": {
+            "enum": [
+              "model",
+              "texture",
+              "image",
+              "audio",
+              "font",
+              "video"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "minLength": 2
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "enum": [
+              "sculta",
+              "generated_code",
+              "user",
+              "external"
+            ]
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "building",
+              "ready",
+              "failed"
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "geometry": {
+                "enum": [
+                  "sphere",
+                  "box",
+                  "torus",
+                  "cone",
+                  "cylinder",
+                  "icosahedron",
+                  "torus_knot"
+                ]
+              },
+              "color": {
+                "type": "string"
+              },
+              "emissive": {
+                "type": "string"
+              },
+              "emissive_intensity": {
+                "type": "number",
+                "minimum": 0
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "metalness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "position": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "rotation": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "scale": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
         }
       }
     }
