@@ -1,8 +1,10 @@
 # وابستگی‌ها و کش ابزارها
 node_modules/
+dist/
 studio/.hyperframes/
 studio/.thumbnails/
 studio/renders/
+renders/*.mp4
 *.log
 .DS_Store
 

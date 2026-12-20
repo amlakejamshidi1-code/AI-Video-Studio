@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "glb-motion-001",
+  "topic": "GLB transparency test",
+  "language": "en",
+  "sources": [],
+  "claims": [],
+  "visual_opportunities": ["transparent glass", "camera movement"]
+}

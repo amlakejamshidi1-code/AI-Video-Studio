@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "glb-motion-001",
+  "composition": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_seconds": 10,
+    "safe_zone": "reels"
+  },
+  "style": {
+    "id": "nextgen",
+    "background": "dark",
+    "palette": "blue-orange",
+    "background_color": "#090b12",
+    "accent": "#ff7a35"
+  },
+  "scenes": [
+    {
+      "id": "scene-vial",
+      "type": "hero_object",
+      "start": 0,
+      "end": 10,
+      "asset_ids": ["vial"],
+      "camera": { "preset": "wide", "motion": "slow_push_in" },
+      "objects": [{ "asset_id": "vial", "motion": "fade_in", "visible": true }],
+      "caption": { "text": "GLB MATERIAL TEST", "position": "upper_safe", "animation": "fade_up" }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { applyMaterialOpacity } from "./material-opacity.js";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const smooth = (value) => { const t = clamp(value, 0, 1); return t * t * (3 - 2 * t); };
@@ -31,18 +32,6 @@ function makeProceduralAsset(THREE, metadata = {}) {
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   return mesh;
-}
-
-function applyMaterialOpacity(root, opacity) {
-  root.traverse((node) => {
-    if (!node.isMesh || !node.material) return;
-    const materials = Array.isArray(node.material) ? node.material : [node.material];
-    for (const material of materials) {
-      material.transparent = opacity < 1 || material.transparent;
-      material.opacity = opacity;
-      material.depthWrite = opacity >= 0.999;
-    }
-  });
 }
 
 function cameraBase(preset) {
@@ -132,8 +121,8 @@ export async function createStoryboardRuntime({ storyboard, assets, assetBaseUrl
         object.scale.copy(baseScale);
         object.rotation.copy(baseRotation);
         object.visible = motion.visible && entry.group.visible;
-        applyMaterialOpacity(object, 1);
         const phase = local;
+        let opacity = 1;
         switch (motion.motion) {
           case "rotate_x": object.rotation.x += phase * 0.8; break;
           case "rotate_y": object.rotation.y += phase * 0.8; break;
@@ -145,9 +134,10 @@ export async function createStoryboardRuntime({ storyboard, assets, assetBaseUrl
             object.position.x += Math.cos(phase * 1.2) * 1.15;
             object.position.z += Math.sin(phase * 1.2) * 1.15;
             break;
-          case "fade_in": applyMaterialOpacity(object, smooth(phase / 0.8)); break;
+          case "fade_in": opacity = smooth(phase / 0.8); break;
           default: break;
         }
+        applyMaterialOpacity(object, opacity);
       }
     }
 

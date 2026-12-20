@@ -9,6 +9,7 @@ on:
       - "scripts/compile-storyboard.mjs"
       - "studio/assets/engine/**"
       - "studio/assets/vendor/three/**"
+      - "tests/**"
       - "package.json"
       - ".github/workflows/storyboard-engine.yml"
   push:
@@ -19,6 +20,7 @@ on:
       - "scripts/compile-storyboard.mjs"
       - "studio/assets/engine/**"
       - "studio/assets/vendor/three/**"
+      - "tests/**"
       - "package.json"
       - ".github/workflows/storyboard-engine.yml"
 
@@ -48,6 +50,9 @@ jobs:
           node --check scripts/compile-storyboard.mjs
           node --check studio/assets/engine/storyboard-runtime.js
           node --check studio/assets/engine/storyboard-render.js
+          node --check studio/assets/engine/material-opacity.js
+      - name: Run unit tests
+        run: npm test
       - name: Validate sample project
         run: npm run validate:project -- content/projects/sample-motion-001
       - name: Compile storyboard into an isolated HyperFrames project

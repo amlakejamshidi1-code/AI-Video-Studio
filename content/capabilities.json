@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "capabilities": [
+    {
+      "id": "scene_types",
+      "description": "Scene labels for the shared Three.js runtime.",
+      "input": "storyboard.scenes[].type",
+      "status": "limited",
+      "values": ["hero_object", "scientific_process", "comparison", "reveal", "character", "text_only", "abstract_motion"],
+      "limitations": "Labels share the same runtime. Specialized scene behavior and character rigs are unavailable.",
+      "fallback": "Arrange static objects and captions explicitly, or use abstract_motion."
+    },
+    {
+      "id": "geometry",
+      "description": "Code-generated primitive meshes.",
+      "input": "assets[].metadata.geometry with optional color, roughness, metalness, position, rotation and scale",
+      "status": "supported",
+      "values": ["sphere", "box", "torus", "cone", "cylinder", "icosahedron", "torus_knot"],
+      "limitations": "One primitive per asset; no custom shaders.",
+      "fallback": "Use a local GLB model."
+    },
+    {
+      "id": "local_glb",
+      "description": "Load a local GLB as a scene object.",
+      "input": "assets[] with format glb, repository-relative path, and optional transform metadata",
+      "status": "limited",
+      "limitations": "Static meshes and material fades are verified with vial.glb. Animation clips and rigs are not supported.",
+      "fallback": "Animate the whole model with an object motion."
+    },
+    {
+      "id": "camera_presets",
+      "description": "Choose a starting camera position.",
+      "input": "storyboard.scenes[].camera.preset",
+      "status": "supported",
+      "values": ["wide", "medium", "closeup", "hero_closeup", "top_down", "side", "orbit"],
+      "limitations": "Camera aims at the scene origin unless the motion shifts the target.",
+      "fallback": "Use wide and adjust asset transforms."
+    },
+    {
+      "id": "camera_motions",
+      "description": "Move the camera using scene-relative progress.",
+      "input": "storyboard.scenes[].camera.motion",
+      "status": "supported",
+      "values": ["static", "slow_push_in", "pull_back", "orbit", "track", "pan", "tilt"],
+      "limitations": "Fixed motion paths and speeds.",
+      "fallback": "Use static and adjust the preset."
+    },
+    {
+      "id": "object_motions",
+      "description": "Apply time-based transforms or a material fade.",
+      "input": "storyboard.scenes[].objects[].motion",
+      "status": "supported",
+      "values": ["none", "rotate_x", "rotate_y", "rotate_z", "move_forward", "move_backward", "pulse", "orbit", "fade_in"],
+      "limitations": "One motion per object per scene.",
+      "fallback": "Use multiple non-overlapping scenes."
+    },
+    {
+      "id": "captions",
+      "description": "Display a timed caption for a scene.",
+      "input": "storyboard.scenes[].caption with text, position and animation",
+      "status": "supported",
+      "values": ["none", "fade_in", "fade_up", "fade_out", "scale_in"],
+      "limitations": "One caption per scene. Positions are upper_safe, center and lower_safe. The lower position can fall outside the Reels safe zone; inspect text fit.",
+      "fallback": "Shorten text or split it across scenes."
+    },
+    {
+      "id": "audio_and_tts",
+      "description": "Narration, music and sound effects.",
+      "input": "No supported storyboard input",
+      "status": "unsupported",
+      "limitations": "The generic renderer produces silent video.",
+      "fallback": "Deliver a silent preview and request audio support for production."
+    },
+    {
+      "id": "rigging_and_lip_sync",
+      "description": "Skeletal character animation and lip sync.",
+      "input": "No supported storyboard input",
+      "status": "unsupported",
+      "limitations": "GLB animation clips are not played.",
+      "fallback": "Use static GLB characters with whole-object transforms."
+    },
+    {
+      "id": "scene_transitions",
+      "description": "Blended transitions between scenes.",
+      "input": "No supported storyboard input",
+      "status": "unsupported",
+      "limitations": "Scenes cannot overlap.",
+      "fallback": "Use adjacent scenes with hard cuts."
+    }
+  ]
+}

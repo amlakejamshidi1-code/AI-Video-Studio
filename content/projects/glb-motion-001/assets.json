@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "assets": [
+    {
+      "id": "vial",
+      "type": "model",
+      "format": "glb",
+      "path": "studio/assets/models/vial.glb",
+      "source": "sculta",
+      "status": "ready",
+      "metadata": {
+        "position": [0, -1.1, 0],
+        "scale": [0.8, 0.8, 0.8]
+      }
+    }
+  ]
+}
