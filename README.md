@@ -6,6 +6,8 @@
 
 ![پوستر ویدیوی «ترسناک‌ترین ویروس جهان»](renders/rabies-poster.jpg)
 
+> **ادامه‌ی کار با Codex:** قبل از هر تغییری، [`CODEX_HANDOFF.md`](CODEX_HANDOFF.md) را بخوان؛ وضعیت پیاده‌سازی، موارد تست‌نشده، اولویت بعدی و پرامپت شروع در آن ثبت شده است.
+
 ## شروع سریع (انسان یا ایجنت)
 
 ```bash
@@ -68,6 +70,21 @@ bash scripts/cpp-style.sh extract 503 cpp/study-503  # کپی قابل‌ویر�
 bash scripts/cpp-style.sh run cpp/study-503 --preview 76   # رندر یک فریم
 bash scripts/cpp-style.sh run cpp/study-503          # کلیپ ۶ ثانیه‌ای → clips/126c.mp4
 ```
+
+## ساخت ویدیو از Storyboard (موتور عمومی اولیه)
+
+برای پروژه‌های جدید، به‌جای ویرایش صحنه‌ی اختصاصی Rabies، یک پروژه‌ی JSON در `content/projects/<project-id>/` بساز و اجرا کن:
+
+```bash
+npm run validate:project -- content/projects/sample-motion-001
+npm run compile:storyboard -- content/projects/sample-motion-001
+cd dist/sample-motion-001
+npx --yes hyperframes@0.10.56 check --safe-zone reels
+npx --yes hyperframes@0.10.56 snapshot --at 0,5,9
+npx --yes hyperframes@0.10.56 render -o ../../renders/sample-motion-001.mp4
+```
+
+این MVP از هندسه‌ی procedural (sphere, box, torus, cone, cylinder, icosahedron و torus knot)، مدل‌های GLB، preset/motion دوربین، حرکت‌های پایه‌ی اشیا و captionهای زمان‌بندی‌شده پشتیبانی می‌کند. خروجی مستقل در `dist/<project-id>/` ساخته می‌شود؛ صحنه‌ی Rabies دست‌نخورده می‌ماند. محدودیت‌های نسخه‌ی اول (از جمله نبود صدا، rigging شخصیت و transitionهای پیچیده) در [راهنمای OpenMausBot](docs/OPENMAUSBOT.md) آمده است.
 
 ## چه چیزی ساخته شده؟
 
