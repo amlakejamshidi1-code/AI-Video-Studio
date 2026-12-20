@@ -1,7 +1,6 @@
 import * as THREE from "three";
 import { createStoryboardRuntime } from "./storyboard-runtime.js";
 
-const root = document.querySelector("[data-composition-id]");
 const canvas = document.getElementById("stage-canvas");
 const config = JSON.parse(document.getElementById("storyboard-data").textContent);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
