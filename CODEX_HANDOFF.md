@@ -67,13 +67,13 @@ As of this handoff review:
 - [x] PR #2 exists and is open as a Draft: https://github.com/amlakejamshidi1-code/AI-Video-Studio/pull/2
 - [ ] PR #1 has been merged.
 - [ ] PR #2 has been merged.
-- [ ] Generic storyboard output has been successfully rendered to MP4 in a real Node/HyperFrames/Chrome/FFmpeg environment.
-- [ ] Generated snapshots have been visually inspected.
+- [x] Generic storyboard sample rendered to MP4 locally. See `docs/STORYBOARD-VERIFICATION.md`.
+- [x] Generated sample snapshots and decoded MP4 frames were visually inspected.
 - [ ] GitHub Actions end-to-end render has a confirmed successful run.
 
 PR #2 is stacked on PR #1. Merge PR #1 first; then retarget PR #2 to `main` if necessary. Do not merge blindly or assume the PR base is current—inspect both PRs and their base/head branches first.
 
-**No successful generic MP4 render is being claimed.** Earlier implementation work had GitHub repository access but did not have a checked-out runtime. The first priority for Codex is to clone/check out the correct branch, install dependencies, run the actual commands and fix integration/runtime failures.
+The procedural sample now has a locally verified MP4. GLB rendering and a successful GitHub Actions run remain unverified. See `docs/STORYBOARD-VERIFICATION.md` for evidence.
 
 ## 5. First actions for Codex — do these before adding features
 

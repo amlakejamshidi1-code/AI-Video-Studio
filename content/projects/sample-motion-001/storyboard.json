@@ -25,7 +25,7 @@
         "hero-shape"
       ],
       "camera": {
-        "preset": "hero_closeup",
+        "preset": "wide",
         "motion": "slow_push_in"
       },
       "objects": [
