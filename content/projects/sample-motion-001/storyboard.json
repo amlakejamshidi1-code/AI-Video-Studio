@@ -21,7 +21,9 @@
       "type": "abstract_motion",
       "start": 0,
       "end": 10,
-      "asset_ids": [],
+      "asset_ids": [
+        "hero-shape"
+      ],
       "camera": {
         "preset": "hero_closeup",
         "motion": "slow_push_in"
