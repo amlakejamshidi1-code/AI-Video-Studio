@@ -101,6 +101,12 @@ export async function createStoryboardRuntime({ storyboard, assets, assetBaseUrl
       const manifest = assetById.get(objectDefinition.asset_id);
       if (!source || !manifest) throw new Error(`Scene ${definition.id} references missing asset ${objectDefinition.asset_id}`);
       const object = source.clone(true);
+      object.traverse((node) => {
+        if (!node.isMesh || !node.material) return;
+        node.material = Array.isArray(node.material)
+          ? node.material.map((material) => material.clone())
+          : node.material.clone();
+      });
       const metadata = manifest.metadata || {};
       object.position.fromArray(vector(metadata.position, [0, 0, 0]));
       object.rotation.set(...vector(metadata.rotation, [0, 0, 0]));
@@ -126,6 +132,7 @@ export async function createStoryboardRuntime({ storyboard, assets, assetBaseUrl
         object.scale.copy(baseScale);
         object.rotation.copy(baseRotation);
         object.visible = motion.visible && entry.group.visible;
+        applyMaterialOpacity(object, 1);
         const phase = local;
         switch (motion.motion) {
           case "rotate_x": object.rotation.x += phase * 0.8; break;
