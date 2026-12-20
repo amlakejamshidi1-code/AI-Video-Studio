@@ -4,6 +4,7 @@ dist/
 studio/.hyperframes/
 studio/.thumbnails/
 studio/renders/
+renders/*.mp4
 *.log
 .DS_Store
 
