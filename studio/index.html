@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>The Most Terrifying Virus on Earth — Rabies (Reels 9:16)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/three.module.min.js",
+          "three/addons/": "./assets/vendor/three/addons/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #0b0a0d;
+        --ink: #f6efe4;
+        --muted: rgba(246, 239, 228, 0.8);
+        --accent: #ff7a35;
+        --display: "Archivo Black", "Inter", sans-serif;
+        --body: "Inter", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--body);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      /* ---------- پس‌زمینه ---------- */
+      #backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(72% 40% at 50% 56%, rgba(255, 106, 43, 0.26), transparent 64%),
+          radial-gradient(64% 30% at 24% 96%, rgba(96, 118, 255, 0.13), transparent 62%),
+          #0b0a0d;
+      }
+      #grid {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(246, 239, 228, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(246, 239, 228, 0.05) 1px, transparent 1px);
+        background-size: 90px 90px;
+        -webkit-mask-image: radial-gradient(80% 50% at 50% 50%, #000 0%, transparent 82%);
+        mask-image: radial-gradient(80% 50% at 50% 50%, #000 0%, transparent 82%);
+      }
+      #vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: radial-gradient(120% 80% at 50% 48%, transparent 48%, rgba(0, 0, 0, 0.62) 100%);
+        pointer-events: none;
+      }
+
+      /* ---------- بوم سه‌بعدی ---------- */
+      #stage-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+        z-index: 2;
+      }
+
+      /* ---------- لایه‌های زمانی: تمام‌فریم و بالای بوم ---------- */
+      .clip-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+      }
+
+      /* ---------- بلوک متن هر صحنه (ناحیه‌ی امن: x 120..888 ، y 288..1248) ---------- */
+      .copy {
+        position: absolute;
+        left: 120px;
+        top: 292px;
+        width: 720px;
+      }
+      .eyebrow-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .rule {
+        width: 44px;
+        height: 3px;
+        background: var(--accent);
+        transform-origin: left center;
+        flex: none;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 28px;
+        letter-spacing: 0.15em;
+        color: var(--accent);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .title {
+        display: block;
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 104px;
+        line-height: 0.93;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        text-transform: uppercase;
+        white-space: nowrap;
+        transform-origin: left center;
+      }
+      .title.accent {
+        color: var(--accent);
+      }
+      .title.xl {
+        font-size: 148px;
+        line-height: 0.88;
+      }
+      .t-92 {
+        font-size: 92px;
+      }
+      .t-90 {
+        font-size: 90px;
+      }
+      .t-88 {
+        font-size: 88px;
+      }
+      .t-86 {
+        font-size: 86px;
+      }
+      .sub {
+        margin-top: 22px;
+        font-family: var(--body);
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1.32;
+        color: var(--muted);
+      }
+      .sub b {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .sub .hl {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      /* ---------- چیپ‌ها ---------- */
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 26px;
+      }
+      .chip {
+        font-family: var(--mono);
+        font-weight: 500;
+        font-size: 28px;
+        line-height: 1;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 2px solid rgba(246, 239, 228, 0.2);
+        background: rgba(255, 122, 53, 0.1);
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      /* ---------- نوار پیشرفت صحنه‌ی سفر ---------- */
+      #journey {
+        margin-top: 28px;
+        width: 430px;
+      }
+      .bar-track {
+        position: relative;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(246, 239, 228, 0.12);
+        overflow: hidden;
+      }
+      .bar-fill {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ffb347 0%, #ff7a35 55%, #ff3b2f 100%);
+        transform-origin: left center;
+      }
+      .bar-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 12px;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 28px;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .bar-labels .to {
+        color: var(--accent);
+      }
+
+      /* ---------- آمار ---------- */
+      .stats {
+        margin-top: 2px;
+      }
+      .stat-row {
+        margin-top: 12px;
+      }
+      .stat-num {
+        display: block;
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 82px;
+        line-height: 0.95;
+        letter-spacing: -0.01em;
+        color: var(--accent);
+        white-space: nowrap;
+        transform-origin: left center;
+      }
+      .stat-label {
+        display: block;
+        margin-top: 4px;
+        font-family: var(--body);
+        font-weight: 500;
+        font-size: 30px;
+        line-height: 1.2;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .stat-label .dim {
+        color: var(--muted);
+        font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="39"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+      data-safe-zone="reels"
+    >
+      <!-- لایه‌های پس‌زمینه -->
+      <div id="backdrop"></div>
+      <div id="grid"></div>
+      <div id="vignette"></div>
+
+      <!-- بوم Three.js: صحنه را اسکریپت render.js از روی زمان seek رسم می‌کند -->
+      <canvas
+        id="stage-canvas"
+        class="clip"
+        data-start="0"
+        data-duration="39"
+        data-track-index="0"
+        data-layout-allow-overflow
+      ></canvas>
+
+      <!-- ===== ۱) هوک: ۰ تا ۴٫۶ ===== -->
+      <div id="s1" class="clip clip-layer" data-start="0" data-duration="4.3" data-track-index="1">
+        <div class="copy" id="s1-copy">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">Virus Files · 01</span>
+          </div>
+          <span class="title" id="s1-a">The Most</span>
+          <span class="title accent" id="s1-b">Terrifying</span>
+          <span class="title" id="s1-c">Virus</span>
+          <p class="sub" id="s1-sub">
+            <b>On Earth: rabies.</b><br />Once symptoms start, it's fatal.
+          </p>
+        </div>
+      </div>
+
+      <!-- ===== ۲) شکل ویروس: ۴٫۶ تا ۹٫۴ ===== -->
+      <div id="s2" class="clip clip-layer" data-start="4.3" data-duration="4.6" data-track-index="2">
+        <div class="copy" id="s2-copy">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">The Shape</span>
+          </div>
+          <span class="title t-92" id="s2-a">It's shaped</span>
+          <span class="title t-92 accent" id="s2-b">like a bullet.</span>
+          <div class="chips" id="s2-chips">
+            <span class="chip">180 nm long</span>
+            <span class="chip">75 nm wide</span>
+          </div>
+          <p class="sub" id="s2-sub">
+            Spikes on its surface are the keys<br />that unlock your nerve cells.
+          </p>
+        </div>
+      </div>
+
+      <!-- ===== ۳) گاز گرفتگی: ۹٫۴ تا ۱۲٫۲ ===== -->
+      <div id="s3" class="clip clip-layer" data-start="8.9" data-duration="3.8" data-track-index="3">
+        <div class="copy" id="s3-copy">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">The Bite</span>
+          </div>
+          <span class="title t-90" id="s3-a">One bite.</span>
+          <span class="title t-90 accent" id="s3-b">One tiny dose.</span>
+          <p class="sub" id="s3-sub">
+            It enters a nerve —<br />and starts to climb.
+          </p>
+        </div>
+      </div>
+
+      <!-- ===== ۴) سفر در عصب: ۱۲٫۲ تا ۲۰٫۴ ===== -->
+      <div id="s4" class="clip clip-layer" data-start="12.7" data-duration="7.6" data-track-index="4">
+        <div class="copy" id="s4-copy">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">The Climb</span>
+          </div>
+          <span class="title t-92" id="s4-a">Millimeters</span>
+          <span class="title t-92 accent" id="s4-b">per day.</span>
+          <p class="sub" id="s4-sub">
+            It creeps along your nerves toward the brain,<br />hidden from your immune system.
+          </p>
+          <div id="journey">
+            <div class="bar-track"><div class="bar-fill" id="journey-fill"></div></div>
+            <div class="bar-labels">
+              <span>Wound</span>
+              <span class="to">To the brain</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ۵) رسیدن به مغز: ۲۰٫۴ تا ۲۴٫۲ ===== -->
+      <div id="s5" class="clip clip-layer" data-start="20.3" data-duration="4.0" data-track-index="5">
+        <div class="copy" id="s5-copy">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">Arrival</span>
+          </div>
+          <span class="title t-92" id="s5-a">It reaches</span>
+          <span class="title t-92 accent" id="s5-b">the brain.</span>
+          <p class="sub" id="s5-sub">
+            Fever. Confusion. Fear of water.<br /><b>Then: almost always fatal.</b>
+          </p>
+        </div>
+      </div>
+
+      <!-- ===== ۶) آمار: ۲۴٫۲ تا ۲۹٫۶ ===== -->
+      <div id="s6" class="clip clip-layer" data-start="24.3" data-duration="5.2" data-track-index="6">
+        <div class="copy" id="s6-copy">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">The Toll · WHO</span>
+          </div>
+          <div class="stats">
+            <div class="stat-row" id="stat-1">
+              <span class="stat-num">59,000</span>
+              <span class="stat-label">deaths every year</span>
+            </div>
+            <div class="stat-row" id="stat-2">
+              <span class="stat-num">40%</span>
+              <span class="stat-label">are children under 15</span>
+            </div>
+            <div class="stat-row" id="stat-3">
+              <span class="stat-num">99%</span>
+              <span class="stat-label">come from dog bites</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ۷) واکسن: ۲۹٫۶ تا ۳۵٫۴ ===== -->
+      <div id="s7" class="clip clip-layer" data-start="29.5" data-duration="5.7" data-track-index="7">
+        <div class="copy" id="s7-copy">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">The Good News</span>
+          </div>
+          <span class="title t-90" id="s7-a">100%</span>
+          <span class="title t-86 accent" id="s7-b">Preventable.</span>
+          <p class="sub" id="s7-sub">
+            Wash the wound. Get the vaccine.<br /><b>It works — even after a bite.</b>
+          </p>
+          <div class="chips" id="s7-chips">
+            <span class="chip">Wash 15 min</span>
+            <span class="chip">Vaccine</span>
+            <span class="chip">Antibodies</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ۸) پایان: ۳۵٫۴ تا ۳۸ ===== -->
+      <div id="s8" class="clip clip-layer" data-start="35.2" data-duration="3.8" data-track-index="8">
+        <div class="copy" id="s8-copy">
+          <div class="eyebrow-row">
+            <span class="rule"></span>
+            <span class="eyebrow">Zero by 30</span>
+          </div>
+          <span class="title t-90" id="s8-a">Vaccinate</span>
+          <span class="title t-90" id="s8-b">dogs. Save</span>
+          <span class="title t-90 accent" id="s8-c">lives.</span>
+          <p class="sub" id="s8-sub">
+            <b>Zero human rabies deaths by 2030.</b>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- صحنه‌ی سه‌بعدی -->
+    <script type="module" src="assets/render.js"></script>
+
+    <!-- انیمیشن‌های DOM با GSAP — همه زمان‌ها مطلق‌اند و فقط از روی t رسم می‌شوند -->
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const EXIT = 0.28; // مدت خروج هر بلوک متن
+
+      // پس‌زمینه: از فریم صفر روشن است
+      tl.fromTo("#backdrop", { opacity: 0.6 }, { opacity: 1, duration: 1.0, ease: "power2.out" }, 0);
+      tl.fromTo("#grid", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0);
+
+      // ورود یک صحنه‌ی متنی: خط، برچسب، تیترها، زیرنویس
+      function enter(start, root, titles, extra = []) {
+        const q = (s) => `${root} ${s}`;
+        if (document.querySelector(q(".rule"))) {
+          tl.fromTo(q(".rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, start + 0.02);
+        }
+        if (document.querySelector(q(".eyebrow"))) {
+          tl.fromTo(q(".eyebrow"), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, start + 0.04);
+        }
+        titles.forEach((sel, i) => {
+          tl.fromTo(
+            q(sel),
+            { y: 56, scale: 0.94, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power4.out" },
+            start + 0.04 + i * 0.1,
+          );
+        });
+        if (document.querySelector(q(".sub"))) {
+          tl.fromTo(q(".sub"), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, start + 0.34);
+        }
+        extra.forEach(([sel, at, from, to, dur = 0.4, ease = "power3.out"]) => {
+          tl.fromTo(q(sel), from, { ...to, duration: dur, ease }, start + at);
+        });
+      }
+
+      // خروج کل بلوک متن یک صحنه
+      function exit(end, root) {
+        tl.to(root, { opacity: 0, y: -26, duration: EXIT, ease: "power2.in" }, end - EXIT);
+      }
+
+      // ===== ۱) هوک ۰ → ۴٫۳ =====
+      enter(0, "#s1-copy", ["#s1-a", "#s1-b", "#s1-c"]);
+      exit(4.3, "#s1-copy");
+
+      // ===== ۲) شکل ۴٫۳ → ۸٫۹ =====
+      enter(4.3, "#s2-copy", ["#s2-a", "#s2-b"]);
+      document.querySelectorAll("#s2-chips .chip").forEach((el, i) => {
+        tl.fromTo(
+          el,
+          { opacity: 0, y: 16, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" },
+          4.72 + i * 0.14,
+        );
+      });
+      exit(8.9, "#s2-copy");
+
+      // ===== ۳) گاز گرفتگی ۸٫۹ → ۱۲٫۷ =====
+      enter(8.9, "#s3-copy", ["#s3-a", "#s3-b"]);
+      exit(12.7, "#s3-copy");
+
+      // ===== ۴) سفر ۱۲٫۷ → ۲۰٫۳ =====
+      enter(12.7, "#s4-copy", ["#s4-a", "#s4-b"], [
+        ["#journey", 0.55, { opacity: 0, y: 14 }, { opacity: 1, y: 0 }, 0.4],
+      ]);
+      // نوار پیشرفت دقیقاً هم‌زمان با حرکت ویروس روی عصب پر می‌شود (۱۲٫۷ → ۲۰٫۳)
+      tl.fromTo("#journey-fill", { scaleX: 0 }, { scaleX: 1, duration: 7.6, ease: "none" }, 12.7);
+      exit(20.3, "#s4-copy");
+
+      // ===== ۵) رسیدن به مغز ۲۰٫۳ → ۲۴٫۳ =====
+      enter(20.3, "#s5-copy", ["#s5-a", "#s5-b"]);
+      exit(24.3, "#s5-copy");
+
+      // ===== ۶) آمار ۲۴٫۳ → ۲۹٫۵ =====
+      tl.fromTo("#s6-copy .rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 24.32);
+      tl.fromTo("#s6-copy .eyebrow", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 24.34);
+      ["#stat-1", "#stat-2", "#stat-3"].forEach((sel, i) => {
+        const at = 24.5 + i * 0.8;
+        tl.fromTo(`${sel} .stat-num`, { opacity: 0, y: 34, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, at);
+        tl.fromTo(`${sel} .stat-label`, { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, at + 0.14);
+      });
+      exit(29.5, "#s6-copy");
+
+      // ===== ۷) واکسن ۲۹٫۵ → ۳۵٫۲ =====
+      enter(29.5, "#s7-copy", ["#s7-a", "#s7-b"]);
+      document.querySelectorAll("#s7-chips .chip").forEach((el, i) => {
+        tl.fromTo(
+          el,
+          { opacity: 0, y: 16, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" },
+          30.4 + i * 0.28,
+        );
+      });
+      exit(35.2, "#s7-copy");
+
+      // ===== ۸) پایان ۳۵٫۲ → ۳۹ =====
+      enter(35.2, "#s8-copy", ["#s8-a", "#s8-b", "#s8-c"]);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

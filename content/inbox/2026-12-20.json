@@ -1,0 +1,846 @@
+{
+  "date": "2026-12-20",
+  "tz": "Asia/Tehran",
+  "generatedAt": "2026-12-20T08:10:56.634Z",
+  "sources": [
+    "YouTube: 10/10 کانال",
+    "Hacker News: 30 آیتم",
+    "Wikipedia: 11 آیتم",
+    "ScienceDaily (top science): 7 آیتم",
+    "Quanta Magazine: 4 آیتم",
+    "NASA: 5 آیتم"
+  ],
+  "count": 60,
+  "items": [
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "published": "2026-12-19T14:06:24.000Z",
+      "ageDays": 0.8,
+      "heat": 100,
+      "metrics": {
+        "points": 2345,
+        "comments": 797
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50965083"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "url": "https://github.com/the-shop/mitnc",
+      "published": "2026-12-19T16:14:51.000Z",
+      "ageDays": 0.7,
+      "heat": 100,
+      "metrics": {
+        "points": 1864,
+        "comments": 442
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50966598"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Anna's Archive Torrent Swarm Triage",
+      "url": "https://project-elyx.github.io/ATor/",
+      "published": "2026-12-18T18:06:01.000Z",
+      "ageDays": 1.6,
+      "heat": 100,
+      "metrics": {
+        "points": 1449,
+        "comments": 385
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50955002"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "published": "2026-12-19T18:29:30.000Z",
+      "ageDays": 0.6,
+      "heat": 100,
+      "metrics": {
+        "points": 1393,
+        "comments": 439
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50968353"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Long Live Anna's Archive",
+      "url": "https://murugappan.com/long-live-annas-archive/",
+      "published": "2026-12-18T13:33:32.000Z",
+      "ageDays": 1.8,
+      "heat": 100,
+      "metrics": {
+        "points": 1280,
+        "comments": 337
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50951237"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
+      "url": "https://news.ycombinator.com/item?id=50962809",
+      "published": "2026-12-19T08:04:59.000Z",
+      "ageDays": 1,
+      "heat": 100,
+      "metrics": {
+        "points": 1129,
+        "comments": 344
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50962809"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Everything Is Shit Now",
+      "url": "https://enshittification.peng.ly/",
+      "published": "2026-12-18T12:24:05.000Z",
+      "ageDays": 1.8,
+      "heat": 100,
+      "metrics": {
+        "points": 834,
+        "comments": 502
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50950460"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "published": "2026-12-18T16:33:12.000Z",
+      "ageDays": 1.7,
+      "heat": 100,
+      "metrics": {
+        "points": 817,
+        "comments": 666
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50953587"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Anthropic's Rattle Language",
+      "url": "https://github.com/anthropics/rattle",
+      "published": "2026-12-18T16:15:01.000Z",
+      "ageDays": 1.7,
+      "heat": 100,
+      "metrics": {
+        "points": 801,
+        "comments": 448
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50953345"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "published": "2026-12-19T01:45:19.000Z",
+      "ageDays": 1.3,
+      "heat": 100,
+      "metrics": {
+        "points": 778,
+        "comments": 794
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50960304"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Muse Glimmer 1.5",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "published": "2026-12-18T21:24:54.000Z",
+      "ageDays": 1.4,
+      "heat": 100,
+      "metrics": {
+        "points": 749,
+        "comments": 241
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50957517"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Don't pay Claude API rates",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "published": "2026-12-19T22:47:07.000Z",
+      "ageDays": 0.4,
+      "heat": 100,
+      "metrics": {
+        "points": 713,
+        "comments": 330
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50971112"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "GTA VI Now Playable at 30 FPS on Linux",
+      "url": "https://portwatch-vi.xyz/",
+      "published": "2026-12-18T21:47:17.000Z",
+      "ageDays": 1.4,
+      "heat": 100,
+      "metrics": {
+        "points": 700,
+        "comments": 678
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50957790"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+      "url": "https://news.ycombinator.com/item?id=50968901",
+      "published": "2026-12-19T19:18:21.000Z",
+      "ageDays": 0.5,
+      "heat": 92.7,
+      "metrics": {
+        "points": 623,
+        "comments": 110
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50968901"
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "The SECRET to Super Smell",
+      "url": "https://www.youtube.com/shorts/C57hGV_qovw",
+      "published": "2026-12-16T14:00:39.000Z",
+      "ageDays": 3.8,
+      "heat": 89,
+      "metrics": {
+        "views": 963368,
+        "likes": 26672,
+        "channel": "Mark Rober"
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "The Most Terrifying Virus on Earth",
+      "url": "https://www.youtube.com/watch?v=h_eoe--f5Jk",
+      "published": "2026-12-15T15:00:07.000Z",
+      "ageDays": 4.7,
+      "heat": 88.5,
+      "metrics": {
+        "views": 8507358,
+        "likes": 145115,
+        "channel": "Kurzgesagt"
+      }
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "published": "2026-12-18T23:17:24.000Z",
+      "ageDays": 1.4,
+      "heat": 86.4,
+      "metrics": {
+        "points": 570,
+        "comments": 149
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50958822"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Lies, damned lies, and AI benchmarks",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "published": "2026-12-18T08:44:07.000Z",
+      "ageDays": 2,
+      "heat": 84.2,
+      "metrics": {
+        "points": 545,
+        "comments": 191
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50948647"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "IP address retention by ISPs approved in Germany",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+      "published": "2026-12-18T11:30:32.000Z",
+      "ageDays": 1.9,
+      "heat": 82.9,
+      "metrics": {
+        "points": 490,
+        "comments": 386
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50950000"
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "Why Solar Won't Work on the Moon",
+      "url": "https://www.youtube.com/watch?v=3edb4xqo-k4",
+      "published": "2026-12-19T15:00:10.000Z",
+      "ageDays": 0.7,
+      "heat": 81.2,
+      "metrics": {
+        "views": 379522,
+        "likes": 7419,
+        "channel": "Real Engineering"
+      }
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "published": "2026-12-18T18:20:59.000Z",
+      "ageDays": 1.6,
+      "heat": 77.9,
+      "metrics": {
+        "points": 523,
+        "comments": 97
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50955223"
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "Why does everything important run on Linux?",
+      "url": "https://www.youtube.com/shorts/QazQbr7aFWo",
+      "published": "2026-12-15T14:00:07.000Z",
+      "ageDays": 4.8,
+      "heat": 75.8,
+      "metrics": {
+        "views": 536262,
+        "likes": 14174,
+        "channel": "Veritasium"
+      }
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "GPT‑Live‑1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "published": "2026-12-18T16:04:39.000Z",
+      "ageDays": 1.7,
+      "heat": 75,
+      "metrics": {
+        "points": 476,
+        "comments": 211
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50953208"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "New versions of CockroachDB are going to be closed source",
+      "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+      "published": "2026-12-18T20:50:26.000Z",
+      "ageDays": 1.5,
+      "heat": 74,
+      "metrics": {
+        "points": 454,
+        "comments": 275
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50957123"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "The wastefulness of tech",
+      "url": "https://tadaima.bearblog.dev/buy-buy-buy-consume-consume-consume/",
+      "published": "2026-12-19T13:30:02.000Z",
+      "ageDays": 0.8,
+      "heat": 71.1,
+      "metrics": {
+        "points": 431,
+        "comments": 286
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50964784"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
+      "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
+      "published": "2026-12-19T01:31:44.000Z",
+      "ageDays": 1.3,
+      "heat": 70.4,
+      "metrics": {
+        "points": 430,
+        "comments": 268
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50960211"
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "My Genius Invention #markrober #invention",
+      "url": "https://www.youtube.com/shorts/P2sZ6mdVERE",
+      "published": "2026-12-11T21:58:02.000Z",
+      "ageDays": 8.4,
+      "heat": 67.9,
+      "metrics": {
+        "views": 26996520,
+        "likes": 265397,
+        "channel": "Mark Rober"
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "The Insane Engineering of Nokia 3310",
+      "url": "https://www.youtube.com/watch?v=A2jVyZbmw7A",
+      "published": "2026-12-12T16:04:26.000Z",
+      "ageDays": 7.7,
+      "heat": 67.5,
+      "metrics": {
+        "views": 985839,
+        "likes": 14806,
+        "channel": "Real Engineering"
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "How To Win Tic-Tac-Toe Every Time",
+      "url": "https://www.youtube.com/shorts/s2k5dpgfy48",
+      "published": "2026-12-11T14:00:20.000Z",
+      "ageDays": 8.8,
+      "heat": 66.3,
+      "metrics": {
+        "views": 4779457,
+        "likes": 86328,
+        "channel": "Mark Rober"
+      }
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Ask HN: How can one help improve open models?",
+      "url": "https://news.ycombinator.com/item?id=50960937",
+      "published": "2026-12-19T03:07:18.000Z",
+      "ageDays": 1.2,
+      "heat": 64.2,
+      "metrics": {
+        "points": 413,
+        "comments": 157
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50960937"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "published": "2026-12-18T19:57:18.000Z",
+      "ageDays": 1.5,
+      "heat": 63,
+      "metrics": {
+        "points": 414,
+        "comments": 116
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50956530"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Bongo Cat",
+      "url": "https://bongo.cat/",
+      "published": "2026-12-18T20:06:49.000Z",
+      "ageDays": 1.5,
+      "heat": 61.1,
+      "metrics": {
+        "points": 410,
+        "comments": 77
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50956647"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "1Password to stop using Linux devices after fake job interview led to breach",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "published": "2026-12-19T15:15:45.000Z",
+      "ageDays": 0.7,
+      "heat": 60.1,
+      "metrics": {
+        "points": 348,
+        "comments": 313
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50965782"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Ask HN: Should HN have its own /meet page?",
+      "url": "https://news.ycombinator.com/item?id=50950472",
+      "published": "2026-12-18T12:25:18.000Z",
+      "ageDays": 1.8,
+      "heat": 59.3,
+      "metrics": {
+        "points": 375,
+        "comments": 172
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50950472"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
+      "url": "https://opendingo.com/research/2026-11-popular-websites",
+      "published": "2026-12-19T05:17:10.000Z",
+      "ageDays": 1.1,
+      "heat": 58.8,
+      "metrics": {
+        "points": 368,
+        "comments": 186
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50961743"
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "The Brain of an AI",
+      "url": "https://www.youtube.com/watch?v=vDwLVl_A_Sk",
+      "published": "2026-12-11T13:21:12.000Z",
+      "ageDays": 8.8,
+      "heat": 57.8,
+      "metrics": {
+        "views": 597467,
+        "likes": 18177,
+        "channel": "Branch Education"
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "I Caught Lightning in a Bottle",
+      "url": "https://www.youtube.com/shorts/mFfHRcFRvqk",
+      "published": "2026-12-09T14:06:06.000Z",
+      "ageDays": 10.8,
+      "heat": 57.5,
+      "metrics": {
+        "views": 3334064,
+        "likes": 55317,
+        "channel": "Mark Rober"
+      }
+    },
+    {
+      "source": "wikipedia",
+      "sourceLabel": "Wikipedia — featured article",
+      "title": "In Memory of Theo Faiss",
+      "url": "https://en.wikipedia.org/wiki/In_Memory_of_Theo_Faiss",
+      "published": "2026-12-20T08:10:55.300Z",
+      "ageDays": 0,
+      "heat": 55,
+      "metrics": {
+        "extract": "In Memory of Theo Faiss is the name of two related 1921 reliefs by the English sculptor Edith Maryon. A close associate of Anthroposophical Society leader Rudolf Steiner, Maryon made the work to commemorate the seven-year-old Theo Faiss, who was killed by an overturned horse-drawn wagon in 1914. Fai"
+      }
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+      "published": "2026-12-18T20:56:56.000Z",
+      "ageDays": 1.5,
+      "heat": 54.6,
+      "metrics": {
+        "points": 351,
+        "comments": 133
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50957204"
+    },
+    {
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "title": "Swarmholler: Search Anna's Archive and other book and paper catalogs offline",
+      "url": "https://github.com/emberian/swarmholler",
+      "published": "2026-12-18T18:04:36.000Z",
+      "ageDays": 1.6,
+      "heat": 52.3,
+      "metrics": {
+        "points": 360,
+        "comments": 27
+      },
+      "discussUrl": "https://news.ycombinator.com/item?id=50954980"
+    },
+    {
+      "source": "wikipedia",
+      "sourceLabel": "Wikipedia — on this day",
+      "title": "Pablo Picasso's Portrait of Suzanne Bloch was stolen from the São Paulo Museum of Art before being recovered about three weeks later.",
+      "url": "https://en.wikipedia.org/wiki/Pablo_Picasso",
+      "published": "2026-12-20T08:10:55.502Z",
+      "ageDays": 0,
+      "heat": 52,
+      "metrics": {
+        "topics": [
+          "Pablo Picasso",
+          "Portrait of Suzanne Bloch",
+          "São Paulo Museum of Art"
+        ]
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "Stealth is so much weirder than I thought...",
+      "url": "https://www.youtube.com/watch?v=A_5xGnBny0k",
+      "published": "2026-12-07T16:43:48.000Z",
+      "ageDays": 12.6,
+      "heat": 50.2,
+      "metrics": {
+        "views": 9983332,
+        "likes": 102194,
+        "channel": "Veritasium"
+      }
+    },
+    {
+      "source": "wikipedia",
+      "sourceLabel": "Wikipedia — on this day",
+      "title": "£26.5 million in cash was stolen from the headquarters of Northern Bank in Belfast, Northern Ireland, in one of the largest bank robberies in British history.",
+      "url": "https://en.wikipedia.org/wiki/Northern_Bank_robbery",
+      "published": "2026-12-20T08:10:55.502Z",
+      "ageDays": 0,
+      "heat": 50,
+      "metrics": {
+        "topics": [
+          "Northern Bank robbery",
+          "Danske Bank (Northern Ireland)",
+          "Belfast"
+        ]
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "What produces most of the oxygen on Earth?",
+      "url": "https://www.youtube.com/shorts/2i-S2N7cENw",
+      "published": "2026-12-09T14:38:37.000Z",
+      "ageDays": 10.7,
+      "heat": 49.5,
+      "metrics": {
+        "views": 537537,
+        "likes": 10920,
+        "channel": "Veritasium"
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "Could You Have Two Hearts?",
+      "url": "https://www.youtube.com/shorts/_ak28Nr7JAU",
+      "published": "2026-12-07T15:00:03.000Z",
+      "ageDays": 12.7,
+      "heat": 49.4,
+      "metrics": {
+        "views": 1379407,
+        "likes": 56888,
+        "channel": "Kurzgesagt"
+      }
+    },
+    {
+      "source": "wikipedia",
+      "sourceLabel": "Wikipedia — on this day",
+      "title": "Portugal transferred the sovereignty over Macau, which it had administered since the mid–16th century, to China.",
+      "url": "https://en.wikipedia.org/wiki/Handover_of_Macau",
+      "published": "2026-12-20T08:10:55.502Z",
+      "ageDays": 0,
+      "heat": 48,
+      "metrics": {
+        "topics": [
+          "Handover of Macau",
+          "Macau"
+        ]
+      }
+    },
+    {
+      "source": "wikipedia",
+      "sourceLabel": "Wikipedia — on this day",
+      "title": "American Airlines Flight 965 crashed into a mountain in Buga, Colombia, killing 159 of the 163 people on board.",
+      "url": "https://en.wikipedia.org/wiki/American_Airlines_Flight_965",
+      "published": "2026-12-20T08:10:55.502Z",
+      "ageDays": 0,
+      "heat": 46,
+      "metrics": {
+        "topics": [
+          "American Airlines Flight 965",
+          "Buga, Valle del Cauca"
+        ]
+      }
+    },
+    {
+      "source": "nasa",
+      "sourceLabel": "NASA",
+      "title": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+      "published": "2026-12-20T05:05:00.000Z",
+      "ageDays": 0.1,
+      "heat": 45.7,
+      "metrics": {
+        "summary": "APOD Science APOD APOD: 2026 December 20 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinatin"
+      }
+    },
+    {
+      "source": "wikipedia",
+      "sourceLabel": "Wikipedia — on this day",
+      "title": "Mandated by the Dayton Agreement that ended the Bosnian War, the NATO-led Implementation Force began peacekeeping operations in Bosnia and Herzegovina.",
+      "url": "https://en.wikipedia.org/wiki/Dayton_Agreement",
+      "published": "2026-12-20T08:10:55.503Z",
+      "ageDays": 0,
+      "heat": 44,
+      "metrics": {
+        "topics": [
+          "Dayton Agreement",
+          "Bosnian War",
+          "NATO"
+        ]
+      }
+    },
+    {
+      "source": "sciencedaily",
+      "sourceLabel": "ScienceDaily (top science)",
+      "title": "Honeybee semen contains a secret weapon against a deadly parasite",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261217005639.htm",
+      "published": "2026-12-19T04:11:40.000Z",
+      "ageDays": 1.2,
+      "heat": 43.7,
+      "metrics": {
+        "summary": "Scientists have uncovered a surprising natural defense that could help protect honeybees from a deadly fungal parasite threatening colonies worldwide. Researchers at UC Riverside discovered that male honeybees produce protective acids in th"
+      }
+    },
+    {
+      "source": "nasa",
+      "sourceLabel": "NASA",
+      "title": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
+      "published": "2026-12-19T05:05:00.000Z",
+      "ageDays": 1.1,
+      "heat": 43.7,
+      "metrics": {
+        "summary": "APOD Science APOD APOD: 2026 December 19 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinatin"
+      }
+    },
+    {
+      "source": "nasa",
+      "sourceLabel": "NASA",
+      "title": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
+      "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
+      "published": "2026-12-19T03:21:02.000Z",
+      "ageDays": 1.2,
+      "heat": 43.6,
+      "metrics": {
+        "summary": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging from many perspectives. One of these challenges is that the existing design tools are "
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "A New Way to Achieve Nuclear Fusion: Pacific Fusion",
+      "url": "https://www.youtube.com/watch?v=_wpj-7r_Exs",
+      "published": "2026-12-05T16:00:06.000Z",
+      "ageDays": 14.7,
+      "heat": 43.3,
+      "metrics": {
+        "views": 1458933,
+        "likes": 19899,
+        "channel": "Real Engineering"
+      }
+    },
+    {
+      "source": "nasa",
+      "sourceLabel": "NASA",
+      "title": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released",
+      "url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+      "published": "2026-12-18T23:22:21.000Z",
+      "ageDays": 1.4,
+      "heat": 43.3,
+      "metrics": {
+        "summary": "The National Aeronautics and Space Administration (NASA) Headquarters has released the solicitation Early Stage Innovations – SmallSat Technology Partnerships (ESI26-STP), as an appendix to the Research and Technology Mission Directorate (R"
+      }
+    },
+    {
+      "source": "youtube",
+      "sourceLabel": "YouTube",
+      "title": "You've Been Lied To About The Double-Slit Experiment",
+      "url": "https://www.youtube.com/watch?v=Knvbgm6NhCk",
+      "published": "2026-12-06T16:57:48.000Z",
+      "ageDays": 13.6,
+      "heat": 43,
+      "metrics": {
+        "views": 824999,
+        "likes": 15404,
+        "channel": "The Science Asylum"
+      }
+    },
+    {
+      "source": "nasa",
+      "sourceLabel": "NASA",
+      "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+      "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+      "published": "2026-12-18T20:21:49.000Z",
+      "ageDays": 1.5,
+      "heat": 43,
+      "metrics": {
+        "summary": "An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the Liquid Oxygen Flight Demonstration (LOXSAT), the payload will test multi"
+      }
+    },
+    {
+      "source": "quanta",
+      "sourceLabel": "Quanta Magazine",
+      "title": "Why Does Nature Rhyme?",
+      "url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
+      "published": "2026-12-18T14:37:27.000Z",
+      "ageDays": 1.7,
+      "heat": 42.5,
+      "metrics": {
+        "summary": "Equations from disparate parts of physics can closely resemble one another. The reason for this spans coincidence, universal truth, and human nature. The post Why Does Nature Rhyme? first appeared on Quanta Magazine"
+      }
+    },
+    {
+      "source": "wikipedia",
+      "sourceLabel": "Wikipedia — on this day",
+      "title": "The deadliest peacetime maritime disaster in history occurred when the MV Doña Paz (pictured) sank after colliding with an oil tanker in the Tablas Strait in the Philippines, resulting in an estimated 4,385 deaths.",
+      "url": "https://en.wikipedia.org/wiki/List_of_maritime_disasters",
+      "published": "2026-12-20T08:10:55.503Z",
+      "ageDays": 0,
+      "heat": 42,
+      "metrics": {
+        "topics": [
+          "List of maritime disasters",
+          "Doña Paz",
+          "Oil tanker"
+        ]
+      }
+    },
+    {
+      "source": "sciencedaily",
+      "sourceLabel": "ScienceDaily (top science)",
+      "title": "This australian frog has a hidden color-shifting superpower",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261215075930.htm",
+      "published": "2026-12-18T04:27:59.000Z",
+      "ageDays": 2.2,
+      "heat": 41.7,
+      "metrics": {
+        "summary": "An endangered Australian frog has been hiding a remarkable optical secret: color-shifting skin that shimmers between blue and green. The discovery may explain how frogs use sophisticated tricks of light to enhance their defenses against pre"
+      }
+    },
+    {
+      "source": "sciencedaily",
+      "sourceLabel": "ScienceDaily (top science)",
+      "title": "Ancient “penis worms” hold genetic secrets from the dawn of animal life",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261217005629.htm",
+      "published": "2026-12-17T11:43:09.000Z",
+      "ageDays": 2.9,
+      "heat": 40.3,
+      "metrics": {
+        "summary": "Ancient marine worms with remarkably well-preserved genomes are helping scientists uncover the secrets of animal evolution stretching back 540 million years. A surprising discovery hidden in their DNA challenges long-held beliefs about how "
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# ============================================================
+#  هیرو پروداکت — «اسپیکر استودیویی»
+#  زبان: Sculta-Pipe  (Z-up، واحد: متر)
+#  خروجی: hero.glb + hero.png + hero.svg در پوشه models/out
+#  اجرا:  npm run model   (از ریشه پروژه)
+# ============================================================
+
+units("m")
+
+# --- پلتفرم زیر محصول (پلینث) ---
+plinth = cyl(1.05, 0.10, segs=128, at=(0, 0, -0.05))
+  | bevel(top_rim, 0.02, segs=4)
+  | mat("plinth", color=(0.09, 0.095, 0.11), metallic=0.35, roughness=0.5)
+
+# --- بدنه‌ی اصلی با پارچه‌ی تیره ---
+body = cyl(0.70, 0.62, segs=128, z0=0.0)
+  | bevel(top_rim, 0.06, segs=5)
+  | bevel(bottom_rim, 0.025, segs=3)
+  | mat("fabric", color=(0.11, 0.12, 0.15), metallic=0.05, roughness=0.82)
+
+# --- رینگ کنگره‌دار فلزی (چرخ‌دنده به‌عنوان نوار شیاردار) ---
+knurl = gear(64, module=0.0225, h=0.22)
+  | cut(cyl(0.678, 0.60, segs=128))
+  | move(0, 0, 0.30)
+  | bevel(top_rim, 0.006, segs=2)
+  | bevel(bottom_rim, 0.006, segs=2)
+  | mat("metal", color=(0.62, 0.65, 0.70), metallic=0.95, roughness=0.28)
+
+# --- درپوش بالایی فلزی تیره ---
+cap = cyl(0.54, 0.055, segs=128, z0=0.60)
+  | bevel(top_rim, 0.022, segs=4)
+  | mat("cap", color=(0.10, 0.11, 0.13), metallic=0.85, roughness=0.24)
+
+# --- پنل لمسی براق ---
+glass = cyl(0.42, 0.008, segs=128, z0=0.654)
+  | mat("glass", color=(0.015, 0.018, 0.025), metallic=0.2, roughness=0.06)
+
+# --- حلقه‌ی نورانی (امیسیو نارنجی) ---
+ring = torus(0.468, 0.014, segs=128, rings=20, at=(0, 0, 0.658))
+  | mat("glow", color=(1.0, 0.45, 0.16), metallic=0.0, roughness=0.4,
+        emissive=(1.0, 0.42, 0.14), emissive_strength=3.0)
+
+# --- سه دکمه‌ی گرد روی پنل ---
+buttons = cyl(0.032, 0.012, segs=32, z0=0.658)
+  | radial(3, r=0.30)
+  | mat("buttons", color=(0.32, 0.34, 0.38), metallic=0.9, roughness=0.3)

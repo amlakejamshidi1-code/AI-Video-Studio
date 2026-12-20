@@ -1,0 +1,17 @@
+# وابستگی‌ها و کش ابزارها
+node_modules/
+studio/.hyperframes/
+studio/.thumbnails/
+studio/renders/
+*.log
+.DS_Store
+
+# خروجی‌های بازتولیدشدنی Sculta (با `npm run model` دوباره ساخته می‌شوند)
+models/out/
+
+# اسکیل‌های نصب‌شده‌ی پروژه — با `npx skills install` از روی skills-lock.json برمی‌گردند
+.agents/skills/
+.claude/skills/
+
+# ویدیوهای مرجع/آپلودی کاربر (مال خودمان نیستند و نباید عمومی شوند)
+uploads/
