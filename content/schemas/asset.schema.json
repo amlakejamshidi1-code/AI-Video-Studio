@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-video-studio.local/schemas/asset.schema.json",
+  "title": "AI Video Studio Asset Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "type", "format", "path", "source", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "type": { "enum": ["model", "texture", "image", "audio", "font", "video"] },
+          "format": { "type": "string", "minLength": 2 },
+          "path": { "type": "string", "minLength": 1 },
+          "source": { "enum": ["sculta", "generated_code", "user", "external"] },
+          "status": { "enum": ["planned", "building", "ready", "failed"] },
+          "metadata": { "type": "object" }
+        }
+      }
+    }
+  }
+}
