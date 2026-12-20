@@ -22,4 +22,25 @@ The first sample used a close-up of an icosahedron that filled the frame and mad
 
 ## Remaining verification
 
-This test covers procedural geometry. GLB loading, material opacity and cross-platform rendering have not been verified. GitHub Actions was not run as part of this local verification. The generated HTML still loads GSAP from a CDN, so offline rendering has not been established. The sample is silent.
+The procedural test covers geometry generated in code. The GLB test below covers a separate local asset. Cross-platform rendering remains unverified. GitHub Actions was not run as part of this local verification. The generated HTML still loads GSAP from a CDN, so offline rendering has not been established. Both samples are silent.
+
+## GLB material test
+
+The `glb-motion-001` fixture loads the existing Sculta `studio/assets/models/vial.glb`, which contains a glass material with opacity 0.38. The runtime now multiplies each material's original opacity by the fade factor and restores its transparency and depth-write settings at full opacity. A unit test checks repeated fades and restoration.
+
+From the repository root
+
+```bash
+npm test
+npm run validate:project -- content/projects/glb-motion-001 --check-files
+npm run compile:storyboard -- content/projects/glb-motion-001
+cd dist/glb-motion-001
+npx --yes hyperframes@0.10.56 check --safe-zone reels --json
+npx --yes hyperframes@0.10.56 snapshot --at 0.4,5,9 --no-end
+npx --yes hyperframes@0.10.56 render -o ../../renders/glb-motion-001.mp4 --workers 1
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of json ../../renders/glb-motion-001.mp4
+```
+
+The browser check passed with zero errors. The resulting H.264 video has 300 frames at 1080×1920, 30 fps and 10 seconds. Snapshots and decoded MP4 frames were inspected. The procedural sample was also recompiled, checked and rendered successfully after the runtime change. An initial two-worker render stalled temporarily, so the final render used one worker.
+
+This verifies static GLB loading and material fades with the vial. Rigged animation, arbitrary GLB assets and out-of-order full-scene seeks remain unverified.

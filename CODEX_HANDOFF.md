@@ -73,7 +73,7 @@ As of this handoff review:
 
 PR #2 is stacked on PR #1. Merge PR #1 first; then retarget PR #2 to `main` if necessary. Do not merge blindly or assume the PR base is current—inspect both PRs and their base/head branches first.
 
-The procedural sample now has a locally verified MP4. GLB rendering and a successful GitHub Actions run remain unverified. See `docs/STORYBOARD-VERIFICATION.md` for evidence.
+The procedural sample and a static GLB vial now have locally verified MP4s. Material opacity restoration has a unit test. A successful GitHub Actions run remains unverified. See `docs/STORYBOARD-VERIFICATION.md` for evidence.
 
 ## 5. First actions for Codex — do these before adding features
 

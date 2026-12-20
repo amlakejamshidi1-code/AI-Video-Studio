@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "glb-motion-001",
+  "title": "GLB Glass Test",
+  "format": {
+    "language": "en",
+    "duration_seconds": 10,
+    "aspect_ratio": "9:16",
+    "fps": 30
+  },
+  "story": {
+    "type": "visual_demo",
+    "hook": "A glass vial appears.",
+    "central_question": "Does the glass retain its transparency?",
+    "conflict": "A fade changes material opacity.",
+    "revelation": "The original glass opacity returns after the fade.",
+    "payoff": "The model remains visible during the camera move."
+  },
+  "beats": [
+    { "id": "beat-reveal", "role": "revelation", "start": 0, "end": 10, "text": "The glass vial appears.", "claim_ids": [] }
+  ],
+  "retention": { "open_loops": [], "payoff_at_seconds": 8 }
+}

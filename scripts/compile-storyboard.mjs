@@ -29,6 +29,7 @@ fs.mkdirSync(path.join(outDir, "assets"), { recursive: true });
 fs.mkdirSync(path.join(outDir, "vendor"), { recursive: true });
 fs.cpSync(path.join(ROOT, "studio/assets/vendor/three"), path.join(outDir, "vendor/three"), { recursive: true });
 fs.cpSync(path.join(ROOT, "studio/assets/engine/storyboard-runtime.js"), path.join(outDir, "assets/storyboard-runtime.js"));
+fs.cpSync(path.join(ROOT, "studio/assets/engine/material-opacity.js"), path.join(outDir, "assets/material-opacity.js"));
 fs.cpSync(path.join(ROOT, "studio/assets/engine/storyboard-render.js"), path.join(outDir, "assets/storyboard-render.js"));
 
 const runtimeAssets = [];
