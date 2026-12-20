@@ -26,6 +26,7 @@ const manifest = read("assets.json");
 const outDir = path.join(ROOT, "dist", projectId);
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(outDir, "assets"), { recursive: true });
+fs.mkdirSync(path.join(outDir, "vendor"), { recursive: true });
 fs.cpSync(path.join(ROOT, "studio/assets/vendor/three"), path.join(outDir, "vendor/three"), { recursive: true });
 fs.cpSync(path.join(ROOT, "studio/assets/engine/storyboard-runtime.js"), path.join(outDir, "assets/storyboard-runtime.js"));
 fs.cpSync(path.join(ROOT, "studio/assets/engine/storyboard-render.js"), path.join(outDir, "assets/storyboard-render.js"));
@@ -38,9 +39,10 @@ for (const asset of manifest.assets) {
     continue;
   }
   const source = path.resolve(ROOT, asset.path);
-  const sourceRelative = path.relative(ROOT, source);
-  if (sourceRelative.startsWith("..") || path.isAbsolute(sourceRelative)) throw new Error(`Asset path escapes repository: ${asset.path}`);
   if (!fs.existsSync(source)) throw new Error(`Asset file does not exist: ${asset.path}`);
+  const realSource = fs.realpathSync(source);
+  const sourceRelative = path.relative(ROOT, realSource);
+  if (sourceRelative.startsWith("..") || path.isAbsolute(sourceRelative)) throw new Error(`Asset path resolves outside repository: ${asset.path}`);
   const extension = path.extname(source) || ".bin";
   const targetName = `${asset.id}${extension}`;
   fs.copyFileSync(source, path.join(outDir, "assets", targetName));
