@@ -4,68 +4,231 @@
   "title": "AI Video Studio Storyboard",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "project_id", "composition", "style", "scenes"],
+  "required": [
+    "schema_version",
+    "project_id",
+    "composition",
+    "style",
+    "scenes"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0.0" },
-    "project_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$" },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
     "composition": {
-      "type": "object", "additionalProperties": false,
-      "required": ["width", "height", "fps", "duration_seconds"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "duration_seconds"
+      ],
       "properties": {
-        "width": { "type": "integer", "minimum": 320, "maximum": 3840 },
-        "height": { "type": "integer", "minimum": 320, "maximum": 3840 },
-        "fps": { "enum": [24, 25, 30, 50, 60] },
-        "duration_seconds": { "type": "number", "minimum": 5, "maximum": 180 },
-        "safe_zone": { "enum": ["reels", "standard", "none"] }
+        "width": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 3840
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 3840
+        },
+        "fps": {
+          "enum": [
+            24,
+            25,
+            30,
+            50,
+            60
+          ]
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 180
+        },
+        "safe_zone": {
+          "enum": [
+            "reels",
+            "standard",
+            "none"
+          ]
+        }
       }
     },
     "style": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "background": { "type": "string" },
-        "palette": { "type": "string" }
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "background": {
+          "type": "string"
+        },
+        "palette": {
+          "type": "string"
+        },
+        "background_color": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "key_light": {
+          "type": "string"
+        }
       }
     },
     "scenes": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "type", "start", "end", "asset_ids", "camera", "objects"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "start",
+          "end",
+          "asset_ids",
+          "camera",
+          "objects"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-          "type": { "enum": ["hero_object", "scientific_process", "comparison", "reveal", "character", "text_only", "abstract_motion"] },
-          "start": { "type": "number", "minimum": 0 },
-          "end": { "type": "number", "exclusiveMinimum": 0 },
-          "asset_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "type": {
+            "enum": [
+              "hero_object",
+              "scientific_process",
+              "comparison",
+              "reveal",
+              "character",
+              "text_only",
+              "abstract_motion"
+            ]
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "asset_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
           "camera": {
-            "type": "object", "additionalProperties": false,
-            "required": ["preset", "motion"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "preset",
+              "motion"
+            ],
             "properties": {
-              "preset": { "enum": ["wide", "medium", "closeup", "hero_closeup", "top_down", "side", "orbit"] },
-              "motion": { "enum": ["static", "slow_push_in", "pull_back", "orbit", "track", "pan", "tilt"] }
+              "preset": {
+                "enum": [
+                  "wide",
+                  "medium",
+                  "closeup",
+                  "hero_closeup",
+                  "top_down",
+                  "side",
+                  "orbit"
+                ]
+              },
+              "motion": {
+                "enum": [
+                  "static",
+                  "slow_push_in",
+                  "pull_back",
+                  "orbit",
+                  "track",
+                  "pan",
+                  "tilt"
+                ]
+              }
             }
           },
           "objects": {
             "type": "array",
             "items": {
-              "type": "object", "additionalProperties": false,
-              "required": ["asset_id", "motion", "visible"],
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "asset_id",
+                "motion",
+                "visible"
+              ],
               "properties": {
-                "asset_id": { "type": "string" },
-                "motion": { "enum": ["none", "rotate_x", "rotate_y", "rotate_z", "move_forward", "move_backward", "pulse", "orbit", "fade_in"] },
-                "visible": { "type": "boolean" }
+                "asset_id": {
+                  "type": "string"
+                },
+                "motion": {
+                  "enum": [
+                    "none",
+                    "rotate_x",
+                    "rotate_y",
+                    "rotate_z",
+                    "move_forward",
+                    "move_backward",
+                    "pulse",
+                    "orbit",
+                    "fade_in"
+                  ]
+                },
+                "visible": {
+                  "type": "boolean"
+                }
               }
             }
           },
           "caption": {
-            "type": "object", "additionalProperties": false,
-            "required": ["text", "position", "animation"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "position",
+              "animation"
+            ],
             "properties": {
-              "text": { "type": "string" },
-              "position": { "enum": ["upper_safe", "center", "lower_safe"] },
-              "animation": { "enum": ["none", "fade_in", "fade_up", "fade_out", "scale_in"] }
+              "text": {
+                "type": "string"
+              },
+              "position": {
+                "enum": [
+                  "upper_safe",
+                  "center",
+                  "lower_safe"
+                ]
+              },
+              "animation": {
+                "enum": [
+                  "none",
+                  "fade_in",
+                  "fade_up",
+                  "fade_out",
+                  "scale_in"
+                ]
+              }
             }
           }
         }
