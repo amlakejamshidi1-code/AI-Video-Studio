@@ -21,7 +21,7 @@ For a headless OpenMausBot server, install the engine CLIs and video prerequisit
 
 - Existing: one working Rabies code-to-video composition; Sculta model build script; Three.js/GSAP scene; HyperFrames render script; FFmpeg poster extraction.
 - Added in this foundation milestone: project schemas, a dependency-free project validator, a sample project, and this OpenMausBot project skill.
-- Not yet implemented: a generic Storyboard-to-Three.js/GSAP compiler, reusable scene registry, per-project HTML composition generation, and a production MCP server. Do not represent these as available until implemented and tested.
+- Implemented as an initial MVP: a declarative Storyboard-to-Three.js compiler for procedural primitives and GLB assets, camera presets/motions, deterministic object motion and timed captions. It generates an isolated HyperFrames project under `dist/<project-id>/`.\n- Not yet implemented: full scene transition system, audio/TTS pipeline, character rigging, custom shader/material graph, production MCP server, and complete coverage of all schema enums. Runtime rendering still needs to be verified on a machine with the project dependencies installed.
 
 ## Why this integration starts with a project skill
 
