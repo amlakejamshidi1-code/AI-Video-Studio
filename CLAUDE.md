@@ -13,6 +13,7 @@
 - [`content/style-guide.md`](content/style-guide.md) — ۹ سبک انیمیشن مرجع + کتابخانه‌ی افکت `studio/assets/stylefx.js`
 - [`content/published.md`](content/published.md) — ویدیوهای ساخته‌شده (تکرار نکن)
 - [`content/daily-job-prompt.md`](content/daily-job-prompt.md) — پرامپت جاب روزانه‌ی ترند (۴ صبح تهران)
+- [`docs/CPP-STYLES.md`](docs/CPP-STYLES.md) — مسیر دوم: انیمیشن سه‌بعدی با C++ (کتابخانه‌ی ۶۳۰ سبک `petergpt/cpp-3d-styles`، اسکیل `code-to-video-cpp`، دستور `bash scripts/cpp-style.sh` / `npm run cpp`)
 - `studio/CLAUDE.md` — قوانین مخصوص پروژه‌ی HyperFrames در `studio/`
 
 @AGENTS.md

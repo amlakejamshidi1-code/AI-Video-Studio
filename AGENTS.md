@@ -4,6 +4,8 @@
 با Three.js + GSAP داخل یک صحنه‌ی HTML انیمیت می‌شود و HyperFrames آن را فریم‌به‌فریم
 رندر و به MP4 تبدیل می‌کند. هیچ Blender یا نرم‌افزار گرافیکی لازم نیست.
 
+**مسیر دوم (اختیاری، برای صحنه‌های سینمایی):** کتابخانه‌ی **C++ 3D Styles** (`petergpt/cpp-3d-styles`، ۶۳۰ سبک با سورس C++20 که روی CPU رندر می‌شود) هم نصب است — جزئیات در [`docs/CPP-STYLES.md`](docs/CPP-STYLES.md) و بخش «مسیر دوم: انیمیشن با C++» پایین‌تر.
+
 ## تازه‌واردی؟ (ایجنت جدید)
 
 1. [`docs/AGENT-SETUP.md`](docs/AGENT-SETUP.md) را بخوان و `bash scripts/setup.sh` را بزن (Node 22+، ffmpeg، Sculta، اسکیل‌های HyperFrames و اسکیل‌های پروژه از `skills-lock.json`).
@@ -26,7 +28,10 @@
 | `studio/assets/vendor/three/` | Three.js 0.180 + GLTFLoader، آفلاین و نسخه‌ثابت |
 | `renders/` | خروجی نهایی MP4 و پوستر (خروجی‌های تحویل‌شده در گیت هستند) |
 | `scripts/setup.sh` | نصب خودکار پیش‌نیازها + اسکیل‌ها برای ماشین جدید (راهنما: `docs/AGENT-SETUP.md`) |
+| `scripts/cpp-style.sh` | wrapper مسیر C++: `find/show/code/extract/run` روی اسکیل `code-to-video-cpp` (راهنما: `docs/CPP-STYLES.md`) |
 | `docs/AGENT-SETUP.md` | راهنمای نصب و راه‌اندازی برای ایجنت جدید (ابزارها، اسکیل‌ها، MCP، چک سلامت، عیب‌یابی) |
+| `docs/CPP-STYLES.md` | مسیر دوم: انیمیشن با C++ (کتابخانه‌ی ۶۳۰ سبک، دستورها، قواعد اسکیل، تطبیق با ریلز ۹:۱۶، لایسنس) |
+| `cpp/` | (در گیت نیست) مطالعه‌های استخراج‌شده‌ی C++ با `bash scripts/cpp-style.sh extract N cpp/study-N` |
 | `content/collect.mjs` | جمع‌کننده‌ی روزانه‌ی سوژه‌های ترند از منابع رایگان (یوتیوب، HN، ویکی‌پدیا، ScienceDaily، Quanta، NASA) → `content/inbox/` |
 | `content/idea-guide.md` | چارچوب ایده‌دهی: نیچ (فکت علمی + «چطور کار می‌کند»)، فرمت ۹:۱۶ انگلیسی ۳۰–۴۵ ثانیه، قالب خروجی |
 | `content/style-guide.md` | مرجع ۹ سبک انیمیشن (HD-2D، Cel-Shaded 3D، Next-Gen، Claymation، Voxel، Arcade Vector، 8-Bit، Low-Poly، Green LCD) برای انتخاب سبک ویدیوهای بعدی |
@@ -43,6 +48,7 @@
 | `gsap-core`, `gsap-timeline`, ... (۸ اسکیل رسمی GreenSock) | `.agents/skills/` | نوشتن انیمیشن و تایم‌لاین درست GSAP |
 | `sculta` | `.agents/skills/sculta` | مدل‌سازی سه‌بعدی با Sculta-Pipe |
 | `video-shotcraft` | `.agents/skills/video-shotcraft` | پروموی محصول با Remotion (مسیر موازی، اختیاری) |
+| `code-to-video-cpp` | `.agents/skills/code-to-video-cpp` | پیدا کردن/استخراج/رندر سبک‌های سه‌بعدی C++ (کتابخانه‌ی ۶۳۰ سبک `petergpt/cpp-3d-styles`، MIT) |
 
 Sculta به‌صورت MCP هم در `.mcp.json` (Claude Code) و `opencode.json` (OpenCode) ثبت شده است. دستور نصب همه‌ی این‌ها روی ماشین جدید: `bash scripts/setup.sh` (جزئیات در `docs/AGENT-SETUP.md`).
 
@@ -57,6 +63,8 @@ npm run render:rabies      # رندر کامل → renders/rabies.mp4
 bash scripts/render.sh my-video   # رندر با نام دلخواه
 node content/collect.mjs          # جمع‌آوری سوژه‌های ترند امروز → content/inbox/
 npx hyperframes check --safe-zone reels   # بررسی ناحیه‌ی امن ریلز
+npm run cpp -- find "wet night reflections"   # مسیر C++: جست‌وجوی سبک (همان scripts/cpp-style.sh)
+bash scripts/cpp-style.sh run cpp/study-503 --preview 76   # رندر یک فریم از مطالعه‌ی استخراج‌شده
 ```
 
 ## جاب روزانه‌ی ترند (`daily-trend-ideas`)
@@ -89,6 +97,23 @@ npx hyperframes check --safe-zone reels   # بررسی ناحیه‌ی امن ر
 3. **بازبینی**: `npm run check` (یا `cd studio && npx --yes hyperframes@0.10.56 check --json --safe-zone reels`) و `npm run snap` و نگاه به فریم‌ها (ساختار، کنتراست، بریدگی متن).
 4. **رندر**: `bash scripts/render.sh <name>` و بررسی MP4 با `ffprobe` و چند فریم. ردیف ویدیو را در `content/published.md` اضافه کن.
 5. برای پروموی محصولی که اسکرین‌شات صفحه‌ی واقعی می‌خواهد، از مهارت `video-shotcraft` استفاده کن (به Remotion، Node، ffmpeg و uv نیاز دارد؛ روی لینوکس هدلس پرچم‌های `--concurrency=1` و `chrome-headless-shell` را ببین).
+6. اگر صحنه‌ی سینمایی/واقع‌گرایانه‌ی سه‌بعدی (بازتاب، نور شب، آب، بافت) می‌خواهی که با Sculta + Three.js درنمی‌آید، مسیر C++ را امتحان کن — بخش بعدی.
+
+## مسیر دوم: انیمیشن با C++ (C++ 3D Styles، اختیاری)
+
+- **چیست:** کتابخانه‌ی `petergpt/cpp-3d-styles` (MIT) با ۶۳۰ سبک ۶ ثانیه‌ای + سورس C++20 که صحنه را روی CPU رندر می‌کند (PPM → ffmpeg). اسکیل `code-to-video-cpp` در `.agents/skills/` است؛ راهنمای کامل: [`docs/CPP-STYLES.md`](docs/CPP-STYLES.md).
+- **دستورها (از ریشه):**
+  ```bash
+  bash scripts/cpp-style.sh find "rain soaked neon reflections"   # ۳ پیشنهاد
+  bash scripts/cpp-style.sh show 503                              # دستور پخت
+  bash scripts/cpp-style.sh code 503                              # نقطه‌های ویرایش (فایل:خط)
+  bash scripts/cpp-style.sh extract 503 cpp/study-503             # کپی قابل‌ویرایش در cpp/ (در گیت نیست)
+  bash scripts/cpp-style.sh run cpp/study-503 --preview 76        # یک فریم → src/126/scratch/c-076.png
+  bash scripts/cpp-style.sh run cpp/study-503                     # کلیپ کامل → clips/126c.mp4
+  ```
+- **قاعده‌ها:** اول حداکثر ۳ سبک پیشنهاد بده و بگذار کاربر انتخاب کند؛ فقط مثال انتخاب‌شده را `extract` کن؛ اصل کتابخانه را ویرایش نکن؛ دو ویژگی قابل‌مشاهده را به سوژه‌ی جدید منتقل کن نه کپی صحنه؛ سخت‌ترین لحظه را اول در حرکت با `--preview`/`--frames` تست کن. `SKILL.md` و `references/filmmaking.md` اسکیل را قبل از ساخت فیلم بخوان. بازبینی نهایی مستقل در آن اسکیل با GPT-6.3-Astra + پلاگین Video Tool است؛ اگر در دسترس نبود، صریح بگو این بازبینی انجام نشده (مدل دیگری را بی‌صدا جایگزین نکن).
+- **فرمت:** مطالعات پیش‌فرض ۱۰۲۴×۵۷۶ (۱۶:۹)، ۲۴fps، ۶ ثانیه‌اند؛ ریلز ما ۱۰۸۰×۱۹۲۰ (۹:۱۶)، ۳۰fps است. برای ریلز یا با `--solo shot.cpp` ابعاد/دوربین عمودی بنویس، یا با ffmpeg قاب/برش بزن، یا اگر کاربر ویدیوی افقی خواست همان ۱۶:۹ را تحویل بده (روش‌ها در `docs/CPP-STYLES.md`).
+- **کامپایلر:** مطالعات `clang++` می‌خواهند؛ `scripts/cpp-style.sh run` اگر نبود خودش shim `clang++` → `g++` در `.cache/cpp-shim/` می‌سازد (روی این ماشین با g++ ۱۵ تست شد).
 
 ## نکات
 
@@ -97,4 +122,4 @@ npx hyperframes check --safe-zone reels   # بررسی ناحیه‌ی امن ر
 - در `studio/` فقط یک HTML ریشه با `data-composition-id` بگذار؛ فایل آزمایشی دیگر در `studio/` نگذار (check خطای `multiple_root_compositions` می‌دهد).
 - خروجی GLB با محور Y-up است (Three.js همان را می‌خواهد) و رنگ‌ها sRGB به linear تبدیل شده‌اند.
 - سرعت رندر: ۳۹ ثانیه 1080p 30fps حدود ۴٫۵ دقیقه روی این ماشین (دموی ۸ ثانیه‌ای حدود ۳ دقیقه).
-- لایسنس‌ها: HyperFrames (Apache-2.0)، Three.js (MIT)، Sculta (GPL-3.0-or-later)، GSAP (طبق لایسنس GreenSock)، video-shotcraft (Apache-2.0؛ Remotion برای تیم‌های بزرگ لایسنس تجاری دارد).
+- لایسنس‌ها: کد خودمان MIT (فایل `LICENSE`)؛ HyperFrames (Apache-2.0)، Three.js (MIT)، Sculta (GPL-3.0-or-later)، GSAP (طبق لایسنس GreenSock)، video-shotcraft (Apache-2.0؛ Remotion برای تیم‌های بزرگ لایسنس تجاری دارد)، `petergpt/cpp-3d-styles` / اسکیل `code-to-video-cpp` (MIT — کتابخانه‌اش در گیت ما کپی نمی‌شود و با skills-lock نصب می‌شود؛ در توزیع مجدد کپی‌رایت و متن MIT را نگه دار).

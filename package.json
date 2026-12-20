@@ -2,7 +2,7 @@
   "name": "ai-video-studio",
   "private": true,
   "version": "1.0.0",
-  "description": "خط تولید ویدیو: Sculta (مدل سه‌بعدی) → Three.js + GSAP → HyperFrames → MP4",
+  "description": "خط تولید ویدیو: Sculta (مدل سه‌بعدی) → Three.js + GSAP → HyperFrames → MP4؛ به‌علاوه‌ی مسیر اختیاری C++ 3D Styles",
   "scripts": {
     "model": "bash scripts/build-model.sh",
     "dev": "cd studio && npx --yes hyperframes@0.10.56 preview",
@@ -10,6 +10,7 @@
     "snap": "cd studio && npx --yes hyperframes@0.10.56 snapshot --at 2,7,16,28,33 --no-end",
     "render": "bash scripts/render.sh",
     "trends": "node content/collect.mjs",
+    "cpp": "bash scripts/cpp-style.sh",
     "render:rabies": "bash scripts/render.sh rabies"
   }
 }

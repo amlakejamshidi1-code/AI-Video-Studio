@@ -30,6 +30,8 @@ npm run snap     # اسنپ‌شات فریم‌ها در 2، 7، 16، 28، 33 �
 | **python3** | اختیاری (اسکریپت‌های کمک) | معمولاً هست |
 | **uv** | اختیاری؛ ابزارهای رسانه‌ای اسکیل `media-use` (تولید موزیک/SFX/تصویر) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | **gh CLI** | اختیاری؛ push/share | https://cli.github.com |
+| **کامپایلر C++20** | فقط برای مسیر دوم (C++ 3D Styles)؛ `clang++` (یا `g++` — wrapper شیم می‌سازد) | Ubuntu/Debian: `sudo apt install clang` یا `g++` · macOS: `xcode-select --install` / `brew install llvm` |
+| **Python 3.9+** | فقط برای مسیر دوم (اسکریپت `styles.py`، بدون کتابخانه‌ی اضافه) | معمولاً هست |
 
 **Chrome لازم نیست نصب کنی:** HyperFrames در اولین اجرا خودش `chrome-headless-shell` را در `~/.cache/puppeteer` دانلود می‌کند.
 
@@ -43,6 +45,7 @@ npm run snap     # اسنپ‌شات فریم‌ها در 2، 7، 16، 28، 33 �
 | **GSAP** | 3.15 (از CDN jsdelivr در `index.html`) | — | تایم‌لاین DOM؛ باید در `window.__timelines["main"]` ثبت شود. |
 | **gsap-skills ×8** | commit `aed9cfd` | `greensock/gsap-skills` | راهنمای GSAP (core, timeline, plugins, ...). |
 | **video-shotcraft** | commit `94b1378` | `Vincentwei1021/video-shotcraft` | مسیر موازی/اختیاری پروموی محصول با Remotion. |
+| **code-to-video-cpp** | commit `839fc73` | `petergpt/cpp-3d-styles` (MIT) | مسیر دوم: کتابخانه‌ی ۶۳۰ سبک سه‌بعدی با C++20 (رندر CPU) + اسکیل. ~۵۵ مگابایت. راهنما: `docs/CPP-STYLES.md`. |
 | **daily collector** | Node خالص، بدون وابستگی | `content/collect.mjs` | جمع‌آوری سوژه‌های ترند روزانه. |
 
 ## ۳) نصب دستی (اگر setup.sh را نمی‌خواهی یا جایی گیر کرد)
@@ -70,6 +73,7 @@ npx --yes skills install -y
 npx --yes skills add greensock/gsap-skills --skill '*' --agent '*' -y
 npx --yes skills add wrong-nebula/sculta --skill sculta --agent '*' -y
 npx --yes skills add Vincentwei1021/video-shotcraft --skill video-shotcraft --agent '*' -y
+npx --yes skills add petergpt/cpp-3d-styles --skill code-to-video-cpp --agent '*' -y
 ```
 
 > اسکیل‌ها در `.agents/skills/` هستند و `.claude/skills/*` لینک نمادین به آن‌هاست. ابزار `skills` از skills.sh است و هم برای Claude Code، OpenCode، Codex و بقیه ایجنت‌ها لینک می‌سازد. اگر ایجنت تو پوشه‌ی دیگری می‌خواند (مثلاً `.codex/skills`)، با `--agent` همان را بده.
@@ -112,9 +116,10 @@ npm run snap                                                               # ف�
 
 1. **`AGENTS.md` را بخوان** — نقشه‌ی پوشه‌ها، قوانین صحنه (HyperFrames/GSAP/Three.js)، ناحیه‌ی امن ریلز و جریان کار ساخت ویدیو.
 2. **`content/idea-guide.md`** — نیچ و فرمت ایده‌ها.
-3. **`content/style-guide.md`** — ۹ سبک انیمیشن مرجع (HD-2D، Cel-Shaded 3D، Next-Gen Realistic، Claymation، Voxel World، Arcade Vector، 8-Bit Console، 90s Low-Poly، Green LCD Handheld) + کتابخانه‌ی افکت `studio/assets/stylefx.js`. برای هر ویدیوی جدید یک سبک انتخاب کن.
-4. **`content/published.md`** — چه ویدیوهایی ساخته شده‌اند تا موضوع را تکرار نکنی.
-5. **وضعیت فعلی:** `studio/index.html` + `studio/assets/scene.js` ویدیوی «The Most Terrifying Virus on Earth» (هاری، ۳۹ ثانیه، بی‌صدا، ۱۰۸۰×۱۹۲۰) است؛ خروجی `renders/rabies.mp4` و مدل‌ها `models/rabies.sculta` و `models/vial.sculta`.
+3. **`docs/CPP-STYLES.md`** — مسیر دوم: انیمیشن سه‌بعدی با C++ (کتابخانه‌ی ۶۳۰ سبک، دستور `bash scripts/cpp-style.sh ...`).
+4. **`content/style-guide.md`** — ۹ سبک انیمیشن مرجع (HD-2D، Cel-Shaded 3D، Next-Gen Realistic، Claymation، Voxel World، Arcade Vector، 8-Bit Console، 90s Low-Poly، Green LCD Handheld) + کتابخانه‌ی افکت `studio/assets/stylefx.js`. برای هر ویدیوی جدید یک سبک انتخاب کن.
+5. **`content/published.md`** — چه ویدیوهایی ساخته شده‌اند تا موضوع را تکرار نکنی.
+6. **وضعیت فعلی:** `studio/index.html` + `studio/assets/scene.js` ویدیوی «The Most Terrifying Virus on Earth» (هاری، ۳۹ ثانیه، بی‌صدا، ۱۰۸۰×۱۹۲۰) است؛ خروجی `renders/rabies.mp4` و مدل‌ها `models/rabies.sculta` و `models/vial.sculta`.
 
 ## ۶) جاب روزانه‌ی ترند (اختیاری، مخصوص میزبان تو)
 
@@ -131,6 +136,7 @@ npm run snap                                                               # ف�
 | `sculta پیدا نشد` | `export PATH="$HOME/.local/bin:$PATH"` و دوباره `bash scripts/build-model.sh ...` |
 | رندر می‌گوید Chrome نیست | `cd studio && npx --yes hyperframes@0.10.56 check` را بزن تا `chrome-headless-shell` دانلود شود (نیاز به اینترنت) |
 | رندر کند/TIMEOUT در BeginFrame | ARGهای `--workers 2` یا `--concurrency=1` را به `bash scripts/render.sh <name> -- --workers 2` بده؛ روی این ماشین ۳۹ ثانیه ۱۰۸۰p حدود ۴ دقیقه طول کشید |
+| `clang++: command not found` در مطالعه‌ی C++ | با wrapper اجرا کن (`bash scripts/cpp-style.sh run <dir> ...` — خودش شیم `clang++` → `g++` می‌سازد) یا `sudo apt install clang` |
 | `multiple_root_compositions` در check | فقط یک HTML با `data-composition-id` در `studio/` بگذار؛ فایل‌های تستی را جای دیگری ببر |
 | خطای `font_family_without_font_face` | فونت را محلی در `studio/assets/fonts/` بگذار و `@font-face` اضافه کن (فونت گوگل اگر در کش HyperFrames باشد خودکار resolve می‌شود؛ برای سبک‌های ۹گانه فونت‌ها از قبل محلی‌اند) |
 | متن بیرون ناحیه‌ی امن ریلز | ناحیه‌ی امن: x ۱۲۰..۸۸۸ و y ۲۸۸..۱۲۴۸؛ `npx hyperframes check --safe-zone reels` |
@@ -142,4 +148,4 @@ npm run snap                                                               # ف�
 - ویدیو/عکس دیگران را در رندر استفاده نکن؛ تصاویر مرجع (پوشه‌ی `uploads/` در گیت نیست) فقط برای یادگیری سبک‌اند.
 - خروجی ویدیوها انگلیسی ۹:۱۶ و داخل ناحیه‌ی امن است؛ گزارش به کاربر فارسی و کوتاه.
 - فونت‌های محلی: Playfair Display، Anton، Space Grotesk، Rubik، Press Start 2P، VT323 (SIL OFL / Google Fonts) + فونت‌های کش‌شده HyperFrames.
-- لایسنس‌ها: HyperFrames (Apache-2.0)، Three.js (MIT)، Sculta (GPL-3.0-or-later)، GSAP (لایسنس GreenSock)، video-shotcraft (Apache-2.0؛ Remotion برای تیم‌های بزرگ لایسنس تجاری دارد).
+- کد خودمان MIT (`LICENSE`)؛ HyperFrames (Apache-2.0)، Three.js (MIT)، Sculta (GPL-3.0-or-later)، GSAP (لایسنس GreenSock)، video-shotcraft (Apache-2.0؛ Remotion برای تیم‌های بزرگ لایسنس تجاری دارد)، `petergpt/cpp-3d-styles` / `code-to-video-cpp` (MIT، Copyright (c) 2026 petergpt and contributors).

@@ -38,7 +38,14 @@ fi
 
 if command -v git >/dev/null 2>&1; then ok "git $(git --version | awk '{print $3}')"; else warn "git نصب نیست"; MISSING_OPTIONAL=1; fi
 if command -v curl >/dev/null 2>&1; then ok "curl"; else warn "curl نصب نیست (برای نصب Sculta لازم است)"; MISSING_OPTIONAL=1; fi
-if command -v python3 >/dev/null 2>&1; then ok "python3"; else warn "python3 نصب نیست (اختیاری؛ فقط برای اسکریپت‌های کمک)"; fi
+if command -v python3 >/dev/null 2>&1; then ok "python3 $(python3 --version 2>&1 | awk '{print $2}')"; else warn "python3 نصب نیست (اختیاری؛ برای اسکریپت‌های کمک و مسیر C++)"; fi
+if command -v clang++ >/dev/null 2>&1; then
+  ok "clang++ $(clang++ --version | head -1)"
+elif command -v g++ >/dev/null 2>&1; then
+  ok "g++ $(g++ --version | head -1) — برای مسیر C++ کافی است (scripts/cpp-style.sh خودش شیم clang++ می‌سازد)"
+else
+  warn "کامپایلر C++20 نیست (فقط برای مسیر C++ 3D Styles لازم است: sudo apt install clang یا g++)"
+fi
 if command -v uv >/dev/null 2>&1; then ok "uv (اختیاری؛ ابزارهای اسکیل media-use)"; else warn "uv نصب نیست (اختیاری — اگر ویدیوهای بعدی موزیک/صدا/تولید رسانه خواستند: curl -LsSf https://astral.sh/uv/install.sh | sh)"; fi
 if command -v gh >/dev/null 2>&1; then ok "gh CLI (اختیاری؛ برای push/share)"; else warn "gh CLI نصب نیست (اختیاری)"; fi
 
@@ -67,7 +74,7 @@ else
 fi
 
 # ---------- ۴) اسکیل‌های پروژه (از روی skills-lock.json) ----------
-step "۴/۶ اسکیل‌های پروژه (gsap ×8، sculta، video-shotcraft) از skills-lock.json"
+step "۴/۶ اسکیل‌های پروژه (gsap ×8، sculta، video-shotcraft، code-to-video-cpp) از skills-lock.json"
 if [ -f skills-lock.json ]; then
   if npx --yes skills install -y >/tmp/setup-skills.log 2>&1; then
     ok "اسکیل‌های پروژه در .agents/skills و .claude/skills آماده‌اند"
@@ -77,7 +84,10 @@ if [ -f skills-lock.json ]; then
     npx --yes skills add greensock/gsap-skills --skill '*' --agent '*' -y >/tmp/setup-skills2.log 2>&1 || true
     npx --yes skills add wrong-nebula/sculta --skill sculta --agent '*' -y >>/tmp/setup-skills2.log 2>&1 || true
     npx --yes skills add Vincentwei1021/video-shotcraft --skill video-shotcraft --agent '*' -y >>/tmp/setup-skills2.log 2>&1 || true
+    npx --yes skills add petergpt/cpp-3d-styles --skill code-to-video-cpp --agent '*' -y >>/tmp/setup-skills2.log 2>&1 || true
+    rm -rf agent
     if [ -d .agents/skills/gsap-core ] && [ -d .agents/skills/sculta ]; then ok "اسکیل‌های پروژه با add نصب شدند"; else warn "اسکیل‌های پروژه کامل نصب نشدند — docs/AGENT-SETUP.md را ببین"; fi
+    [ -f .agents/skills/code-to-video-cpp/scripts/styles.py ] || warn "اسکیل code-to-video-cpp نصب نشد (مسیر C++) — دستی: npx --yes skills add petergpt/cpp-3d-styles --skill code-to-video-cpp --agent '*' -y"
   fi
 else
   warn "skills-lock.json پیدا نشد"
@@ -103,6 +113,7 @@ step "۶/۶ خلاصه"
 [ -f studio/assets/models/rabies.glb ] && [ -f studio/assets/models/vial.glb ] && ok "مدل‌های GLB صحنه موجودند (rabies, vial)" || warn "GLBهای صحنه کم‌اند — bash scripts/build-model.sh models/rabies.sculta و models/vial.sculta"
 [ -d studio/assets/vendor/three ] && ok "Three.js آفلاین (vendor) موجود است" || warn "studio/assets/vendor/three پیدا نشد"
 [ -f .mcp.json ] && ok "MCP اسکالتا ثبت شده (.mcp.json برای Claude Code، opencode.json برای OpenCode)" || warn ".mcp.json نیست"
+[ -f .agents/skills/code-to-video-cpp/scripts/styles.py ] && ok "مسیر C++ آماده است (اسکیل code-to-video-cpp) — bash scripts/cpp-style.sh find \"wet night\"" || warn "اسکیل code-to-video-cpp نصب نیست — npx --yes skills install -y را دوباره بزن"
 
 echo
 if [ "$MISSING_CRITICAL" -eq 0 ]; then

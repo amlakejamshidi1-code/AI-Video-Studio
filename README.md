@@ -34,6 +34,7 @@ npm run render:rabies     # رندر کامل → renders/rabies.mp4
 | **GSAP** | 3.15 (CDN در `index.html`) | تایم‌لاین DOM و انیمیشن‌ها |
 | **Node.js** | ۲۲+ | collector و ابزارها |
 | **ffmpeg / ffprobe** | هر نسخه‌ی جدید | پوستر، بررسی ویدیو، ابزارهای صوتی |
+| **C++20** (مسیر دوم) | `clang++` (یا `g++` با wrapper) + Python 3.9+ | رندر صحنه‌های سه‌بعدی با کتابخانه‌ی C++ 3D Styles |
 
 ### اسکیل‌ها (Skills)
 
@@ -43,6 +44,7 @@ npm run render:rabies     # رندر کامل → renders/rabies.mp4
 | `gsap-core`, `gsap-timeline`, `gsap-plugins`, ... (۸ اسکیل رسمی GreenSock) | پروژه (`.agents/skills/`) | نوشتن انیمیشن و تایم‌لاین درست GSAP |
 | `sculta` | پروژه | مدل‌سازی سه‌بعدی با Sculta-Pipe |
 | `video-shotcraft` | پروژه | پروموی محصول با Remotion (مسیر موازی، اختیاری) |
+| `code-to-video-cpp` | پروژه | انیمیشن سه‌بعدی با C++: کتابخانه‌ی ۶۳۰ سبک `petergpt/cpp-3d-styles` (MIT) |
 
 نسخه‌ی دقیق اسکیل‌های پروژه در `skills-lock.json` قفل است و با `npx skills install -y` (در `scripts/setup.sh`) برمی‌گردد. Sculta به‌صورت MCP در `.mcp.json` (Claude Code) و `opencode.json` (OpenCode) ثبت شده است.
 
@@ -58,6 +60,13 @@ npm run render:rabies    # رندر کامل → renders/rabies.mp4 (+ پوست�
 bash scripts/render.sh my-name     # رندر با نام دلخواه
 npm run trends           # اجرای دستی جمع‌کننده‌ی ترند → content/inbox/
 bash scripts/setup.sh    # نصب/بررسی کامل روی ماشین جدید
+
+# مسیر دوم: C++ 3D Styles (اختیاری)
+npm run cpp -- find "rain soaked neon reflections"   # جست‌وجوی سبک (۳ پیشنهاد)
+bash scripts/cpp-style.sh show 503                   # دستور پخت سبک
+bash scripts/cpp-style.sh extract 503 cpp/study-503  # کپی قابل‌ویرایش C++
+bash scripts/cpp-style.sh run cpp/study-503 --preview 76   # رندر یک فریم
+bash scripts/cpp-style.sh run cpp/study-503          # کلیپ ۶ ثانیه‌ای → clips/126c.mp4
 ```
 
 ## چه چیزی ساخته شده؟
@@ -68,6 +77,25 @@ bash scripts/setup.sh    # نصب/بررسی کامل روی ماشین جدید
 - **دموی اولیه‌ی خط تولید** — [renders/demo-hero-reels.mp4](renders/demo-hero-reels.mp4) (۸ ثانیه، `models/hero.sculta`).
 - **۹ سبک انیمیشن مرجع** — [`content/style-guide.md`](content/style-guide.md): HD-2D، Cel-Shaded 3D، Next-Gen Realistic، Claymation، Voxel World، Arcade Vector، 8-Bit Console، 90s Low-Poly، Green LCD Handheld؛ با پالت، فونت، افکت و نورپردازی سه‌بعدی + کتابخانه‌ی افکت آماده در `studio/assets/stylefx.js` و فونت‌های محلی در `studio/assets/fonts/`.
 - **جاب روزانه‌ی ترند و ایده** — جمع‌کننده‌ی `content/collect.mjs` و پرامپت جاب در `content/daily-job-prompt.md` (ساعت ۴ صبح تهران، cron `0 4 * * *`).
+
+## مسیر دوم: انیمیشن با C++ (C++ 3D Styles)
+
+![فریم ۷۶ از مطالعه‌ی ۵۰۳ «خیابان خیس در شب» رندرشده با C++](docs/cpp-503-preview.webp)
+
+کتابخانه‌ی [`petergpt/cpp-3d-styles`](https://github.com/petergpt/cpp-3d-styles) (لایسنس MIT) ۶۳۰ سبک انیمیشن سه‌بعدی شش‌ثانیه‌ای با **سورس کامل C++20** دارد: هر سبک یک «دستور پخت» (فرم، سطح، نور، اپتیک، زمان‌بندی، فریم تشخیصی) و کدی که صحنه را روی CPU رندر می‌کند (بدون موتور گرافیکی و بدون فایل تصویری؛ خروجی PPM → FFmpeg). ۱۵ فیلم بلندتر (مثل Night Shift) هم در همان ریپو هست.
+
+اسکیل `code-to-video-cpp` در `skills-lock.json` قفل شده و `scripts/setup.sh` نصبش می‌کند؛ خود کتابخانه (~۵۵ مگابایت) در گیت ما کپی نمی‌شود. wrapper ما: `scripts/cpp-style.sh` (یا `npm run cpp -- ...`).
+
+| کار | دستور |
+|---|---|
+| جست‌وجوی سبک با نشانه‌های بصری | `bash scripts/cpp-style.sh find "wet street night reflections"` |
+| دیدن دستور پخت / نقطه‌های ویرایش | `bash scripts/cpp-style.sh show 503` · `code 503` |
+| کپی قابل‌ویرایش مطالعه | `bash scripts/cpp-style.sh extract 503 cpp/study-503` |
+| رندر یک فریم / کل کلیپ | `bash scripts/cpp-style.sh run cpp/study-503 --preview 76` · `run cpp/study-503` |
+
+**تست‌شده روی همین ماشین:** مطالعه‌ی #503 (خیابان خیس در شب، ترام و بازتاب چراغ) و مثال `examples/wet-enamel` با g++ ۱۵ کامپایل و رندر شدند (تصویر بالا، فریم ۷۶، ۱۰۲۴×۵۷۶). مطالعات `clang++` را صدا می‌زنند؛ wrapper اگر نبود خودش `clang++` → `g++` را در `.cache/cpp-shim/` شیم می‌کند.
+
+**کِی از این مسیر استفاده کنیم؟** وقتی صحنه‌ای کیفیت سینمایی/نور و بازتاب واقع‌گرایانه می‌خواهد که با مدل‌های Sculta + Three.js درنمی‌آید، یا ویدیوی افقی (۱۶:۹) می‌خواهیم. مطالعات پیش‌فرض ۱۰۲۴×۵۷۶ و ۲۴fps هستند؛ ریلز ما ۱۰۸۰×۱۹۲۰ و ۳۰fps است، پس برای ریلز باید ابعاد/دوربین را در کد تطبیق داد (`--solo shot.cpp`) یا با ffmpeg قاب/برش زد. قواعد کامل اسکیل، بازبینی و لایسنس: [`docs/CPP-STYLES.md`](docs/CPP-STYLES.md).
 
 ## جاب روزانه‌ی ترند و ایده
 
@@ -90,6 +118,8 @@ docs/AGENT-SETUP.md         نصب و راه‌اندازی برای ایجنت 
 skills-lock.json            قفل نسخه‌ی اسکیل‌های پروژه (skills.sh)
 .mcp.json, opencode.json    ثبت MCP اسکالتا
 scripts/setup.sh            نصب خودکار ماشین جدید
+scripts/cpp-style.sh        wrapper مسیر C++ (find/show/code/extract/run)
+docs/CPP-STYLES.md          راهنمای مسیر دوم: C++ 3D Styles
 scripts/build-model.sh      مدل Sculta → GLB (+ PNG, SVG) و کپی به studio
 scripts/render.sh           check + رندر + پوستر → renders/<name>.mp4
 models/*.sculta             سورس مدل‌ها: rabies (ویروس گلوله‌ای)، vial (ویال واکسن)، hero (دمو)
@@ -131,6 +161,7 @@ renders/                    خروجی نهایی MP4 و پوستر
 
 ## لایسنس‌ها و اعتبارها
 
-- HyperFrames (Apache-2.0) · Three.js (MIT) · Sculta (GPL-3.0-or-later) · GSAP (لایسنس GreenSock) · video-shotcraft (Apache-2.0؛ Remotion برای تیم‌های بزرگ لایسنس تجاری دارد).
+- کد خود این ریپو: MIT (فایل [`LICENSE`](LICENSE)).
+- HyperFrames (Apache-2.0) · Three.js (MIT، vendored) · Sculta (GPL-3.0-or-later؛ فقط CLI/اسکیل نصب می‌شود و در گیت نیست) · GSAP (لایسنس GreenSock) · video-shotcraft (Apache-2.0؛ Remotion برای تیم‌های بزرگ لایسنس تجاری دارد) · `petergpt/cpp-3d-styles` و اسکیل `code-to-video-cpp` (MIT؛ Copyright (c) 2026 petergpt and contributors — کتابخانه‌اش در گیت ما کپی نمی‌شود).
 - فونت‌های محلی: Playfair Display، Anton، Space Grotesk، Rubik، Press Start 2P، VT323 (Google Fonts / SIL OFL).
 - فکت‌ها و آمار ویدیوی هاری از WHO (fact sheet هاری و «Zero by 30») و مقالات مرور PMC (از جمله PMC6863036) گرفته شده‌اند.
