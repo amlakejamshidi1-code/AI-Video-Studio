@@ -12,7 +12,7 @@ on:
       - "package.json"
       - ".github/workflows/storyboard-engine.yml"
   push:
-    branches: [main]
+    branches: [main, feat/storyboard-code-renderer]
     paths:
       - "content/**"
       - "scripts/validate-project.mjs"
