@@ -11,7 +11,9 @@
   "style": {
     "id": "nextgen",
     "background": "dark",
-    "palette": "blue-orange"
+    "palette": "blue-orange",
+    "background_color": "#090b12",
+    "accent": "#ff7a35"
   },
   "scenes": [
     {
@@ -24,7 +26,18 @@
         "preset": "hero_closeup",
         "motion": "slow_push_in"
       },
-      "objects": []
+      "objects": [
+        {
+          "asset_id": "hero-shape",
+          "motion": "rotate_y",
+          "visible": true
+        }
+      ],
+      "caption": {
+        "text": "BUILT FRAME BY FRAME WITH CODE",
+        "position": "upper_safe",
+        "animation": "fade_up"
+      }
     }
   ]
 }
