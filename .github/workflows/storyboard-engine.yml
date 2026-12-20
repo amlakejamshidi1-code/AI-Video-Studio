@@ -2,7 +2,7 @@ name: Storyboard code renderer
 
 on:
   pull_request:
-    branches: [main, feat/openmausbot-foundation]
+    branches: [main, feat/openmausbot-foundation, feat/storyboard-code-renderer]
     paths:
       - "content/**"
       - "scripts/validate-project.mjs"
@@ -36,6 +36,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          command -v ffmpeg
+          command -v ffprobe
+          ffmpeg -version
+          ffprobe -version
       - name: Check JavaScript syntax
         run: |
           node --check scripts/validate-project.mjs
