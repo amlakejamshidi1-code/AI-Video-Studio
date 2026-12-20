@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-motion-001",
+  "title": "A Shape Comes to Life",
+  "format": {
+    "language": "en",
+    "duration_seconds": 10,
+    "aspect_ratio": "9:16",
+    "fps": 30
+  },
+  "story": {
+    "type": "visual_demo",
+    "hook": "What can a simple shape become?",
+    "central_question": "How can code create motion?",
+    "conflict": "A static object has no visual energy.",
+    "revelation": "Geometry, light, camera and time create the illusion of life.",
+    "payoff": "A few lines of code can turn geometry into a cinematic moment."
+  },
+  "beats": [
+    {
+      "id": "beat-hook",
+      "role": "hook",
+      "start": 0,
+      "end": 3,
+      "text": "What can a simple shape become?",
+      "claim_ids": []
+    },
+    {
+      "id": "beat-reveal",
+      "role": "revelation",
+      "start": 3,
+      "end": 8,
+      "text": "Geometry, light, camera and time create motion.",
+      "claim_ids": []
+    },
+    {
+      "id": "beat-payoff",
+      "role": "payoff",
+      "start": 8,
+      "end": 10,
+      "text": "Built frame by frame with code.",
+      "claim_ids": []
+    }
+  ],
+  "retention": {
+    "open_loops": ["What will the shape become?"],
+    "payoff_at_seconds": 8
+  }
+}
