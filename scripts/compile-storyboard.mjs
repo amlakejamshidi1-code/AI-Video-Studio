@@ -75,7 +75,7 @@ const html = `<!doctype html>
 *{box-sizing:border-box}html,body{margin:0;width:${storyboard.composition.width}px;height:${storyboard.composition.height}px;overflow:hidden;background:${escapeHtml(storyboard.style?.background_color || "#090b12")};font-family:Inter,Arial,sans-serif}
 #root{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,${escapeHtml(storyboard.style?.accent || "#ff7a35")}22,transparent 58%),${escapeHtml(storyboard.style?.background_color || "#090b12")}}
 #stage-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.caption{position:absolute;z-index:2;left:11%;width:78%;text-align:center;color:#fff;font-size:clamp(44px,7vw,100px);font-weight:800;line-height:1.04;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 4px 24px #000b;padding:0 12px}
+.caption{position:absolute;z-index:2;left:11.1%;width:71.1%;text-align:center;color:#fff;font-size:clamp(44px,7vw,100px);font-weight:800;line-height:1.04;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 4px 24px #000b;padding:0 12px}
 </style>
 </head>
 <body>
