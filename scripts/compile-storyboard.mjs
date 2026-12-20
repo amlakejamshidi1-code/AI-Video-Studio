@@ -88,10 +88,15 @@ ${captions}
 <script>
 const timeline=gsap.timeline({paused:true});
 document.querySelectorAll(".caption").forEach((el)=>{
- const start=Number(el.dataset.start), mode=el.dataset.animation;
+ const start=Number(el.dataset.start), duration=Number(el.dataset.duration), mode=el.dataset.animation;
+ if(mode==="none"){timeline.set(el,{opacity:1},start);return;}
+ if(mode==="fade_out"){
+  timeline.set(el,{opacity:1},start);
+  timeline.to(el,{opacity:0,y:-20,duration:.55,ease:"power2.in"},Math.max(start,start+duration-.55));
+  return;
+ }
  const from=mode==="scale_in"?{opacity:0,scale:.82,y:24}:mode==="fade_in"?{opacity:0}:{opacity:0,y:42};
- const to=mode==="fade_out"?{opacity:0,y:-20}:{opacity:1,scale:1,y:0};
- timeline.fromTo(el,from,{...to,duration:.55,ease:"power3.out"},start);
+ timeline.fromTo(el,from,{opacity:1,scale:1,y:0,duration:.55,ease:"power3.out"},start);
 });
 window.__timelines=window.__timelines||{};
 window.__timelines["main"]=timeline;
