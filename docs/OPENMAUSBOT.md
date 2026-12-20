@@ -7,13 +7,13 @@ AI Video Studio is intended to run as a local code-to-video workspace controlled
 1. Clone this repository onto the same machine (or a mounted workspace) where OpenMausBot can run shell commands.
 2. Install the project prerequisites with `bash scripts/setup.sh`. The current repository requires Node.js 22+, FFmpeg/ffprobe, HyperFrames and (only when generating new 3D models) Sculta.
 3. In OpenMausBot, create a bot for video production and set its working folder to the repository root.
-4. The project skill at `.agents/skills/ai-video-studio/SKILL.md` is discovered as a project-local skill when the bot works in this repository. If the bot does not list it, inspect Bot Settings → Skills and confirm the working folder is inside the repository.
+4. OpenMausBot discovers project skills in `agents/skills`, `.agents/skills` or `.claude/skills` when a bot works in that folder (or a subfolder up to the Git root). This repository provides `.agents/skills/ai-video-studio/SKILL.md`; set the bot's working folder to the repository root or a folder inside it. The skill should appear under the project's Skills section automatically.
 5. Give the bot terminal and file access needed for this workspace. Keep approval prompts enabled for shell commands that modify files or start renders.
 6. Ask it to run `npm run validate:project -- content/projects/sample-motion-001` as the first smoke test.
 
 ## Runtime boundary
 
-OpenMausBot is the agent host and orchestration layer. It does not replace the video renderer. The repository's code creates the scene; HyperFrames renders frames and FFmpeg packages the MP4. The bot should orchestrate these tools from the machine that has the repository and dependencies.
+OpenMausBot is the agent host and orchestration layer. It does not replace the video renderer. The repository's code creates the scene; HyperFrames renders frames and FFmpeg packages the MP4. The bot must have access to the repository and to a shell environment with the required executables. A project skill supplies instructions, not a remote execution bridge: if the bot runs in a Cloud box, install or mount the project and its dependencies in that box rather than assuming it can access the desktop host's files.
 
 For a headless OpenMausBot server, install the engine CLIs and video prerequisites on the server host (or mount the repository and tools into the bot's execution environment). A bot's cloud/isolated computer cannot automatically see files on a separate desktop. Confirm the actual computer/workspace where its shell runs before scheduling unattended renders.
 
