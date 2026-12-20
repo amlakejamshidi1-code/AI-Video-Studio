@@ -106,6 +106,8 @@ window.__timelines["main"]=timeline;
 `;
 fs.writeFileSync(path.join(outDir, "index.html"), html);
 fs.writeFileSync(path.join(outDir, "storyboard.json"), JSON.stringify(storyboard, null, 2) + "\n");
+fs.writeFileSync(path.join(outDir, "meta.json"), JSON.stringify({ id: projectId, name: projectId }, null, 2) + "\n");
+fs.writeFileSync(path.join(outDir, "package.json"), JSON.stringify({ name: projectId, private: true, type: "module" }, null, 2) + "\n");
 console.log(validation.stdout.trim());
 console.log(`✓ Compiled ${projectId} to dist/${projectId}`);
 console.log("Next: cd dist/" + projectId + " && npx --yes hyperframes@0.10.56 check");
