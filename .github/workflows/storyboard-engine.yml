@@ -1,0 +1,67 @@
+name: Storyboard code renderer
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "scripts/validate-project.mjs"
+      - "scripts/compile-storyboard.mjs"
+      - "studio/assets/engine/**"
+      - "studio/assets/vendor/three/**"
+      - "package.json"
+      - ".github/workflows/storyboard-engine.yml"
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "scripts/validate-project.mjs"
+      - "scripts/compile-storyboard.mjs"
+      - "studio/assets/engine/**"
+      - "studio/assets/vendor/three/**"
+      - "package.json"
+      - ".github/workflows/storyboard-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check scripts/validate-project.mjs
+          node --check scripts/compile-storyboard.mjs
+          node --check studio/assets/engine/storyboard-runtime.js
+          node --check studio/assets/engine/storyboard-render.js
+      - name: Validate sample project
+        run: npm run validate:project -- content/projects/sample-motion-001
+      - name: Compile storyboard into an isolated HyperFrames project
+        run: npm run compile:storyboard -- content/projects/sample-motion-001
+      - name: Check generated composition
+        working-directory: dist/sample-motion-001
+        run: npx --yes hyperframes@0.10.56 check --safe-zone reels
+      - name: Snapshot generated frames
+        working-directory: dist/sample-motion-001
+        run: npx --yes hyperframes@0.10.56 snapshot --at 0,5,9
+      - name: Render MP4
+        working-directory: dist/sample-motion-001
+        run: npx --yes hyperframes@0.10.56 render -o ../../renders/sample-motion-001.mp4
+      - name: Verify MP4
+        run: ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 renders/sample-motion-001.mp4
+      - name: Upload smoke-test outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: storyboard-smoke-test
+          path: |
+            renders/sample-motion-001.mp4
+            dist/sample-motion-001/.hyperframes/**
+            dist/sample-motion-001/**/*.png
+          if-no-files-found: ignore
