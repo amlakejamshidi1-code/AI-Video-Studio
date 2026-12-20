@@ -2,7 +2,7 @@ name: Storyboard code renderer
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feat/openmausbot-foundation]
     paths:
       - "content/**"
       - "scripts/validate-project.mjs"
