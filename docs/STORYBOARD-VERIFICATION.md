@@ -43,4 +43,10 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_fr
 
 The browser check passed with zero errors. The resulting H.264 video has 300 frames at 1080×1920, 30 fps and 10 seconds. Snapshots and decoded MP4 frames were inspected. The procedural sample was also recompiled, checked and rendered successfully after the runtime change. An initial two-worker render stalled temporarily, so the final render used one worker.
 
-This verifies static GLB loading and material fades with the vial. Rigged animation, arbitrary GLB assets and out-of-order full-scene seeks remain unverified.
+This verifies static GLB loading and material fades with the vial. Rigged animation and arbitrary GLB assets remain unverified.
+
+## Seek state test
+
+`npm test` also checks the procedural runtime's camera and object matrices,
+visibility and opacity after seeking in a different order. This checks scene
+state in Node, and does not establish pixel-identical browser rendering.

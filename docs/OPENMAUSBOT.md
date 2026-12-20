@@ -1,28 +1,115 @@
-# OpenMausBot integration
+# OpenMausBot first run
 
-AI Video Studio is intended to run as a local code-to-video workspace controlled by an OpenMausBot bot.
+OpenMausBot orchestrates the local tools. Set its working directory to the
+repository root and give it access to the project files and terminal. A separate
+cloud worker needs its own checkout and tools. The skill is at
+`.agents/skills/ai-video-studio/SKILL.md`. It provides instructions, and does not
+start a remote execution service.
 
-## Recommended setup
+## Prerequisites
 
-1. Clone this repository onto the same machine (or a mounted workspace) where OpenMausBot can run shell commands.
-2. Install the project prerequisites with `bash scripts/setup.sh`. The current repository requires Node.js 22+, FFmpeg/ffprobe, HyperFrames and (only when generating new 3D models) Sculta.
-3. In OpenMausBot, create a bot for video production and set its working folder to the repository root.
-4. OpenMausBot discovers project skills in `agents/skills`, `.agents/skills` or `.claude/skills` when a bot works in that folder (or a subfolder up to the Git root). This repository provides `.agents/skills/ai-video-studio/SKILL.md`; set the bot's working folder to the repository root or a folder inside it. The skill should appear under the project's Skills section automatically.
-5. Give the bot terminal and file access needed for this workspace. Keep approval prompts enabled for shell commands that modify files or start renders.
-6. Ask it to run `npm run validate:project -- content/projects/sample-motion-001` as the first smoke test.
+- Node.js 22+ with npm/npx, FFmpeg and ffprobe on PATH.
+- HyperFrames 0.10.56 via npx and a working Chrome/headless browser. First use may
+  download the CLI and browser. Network access is needed for the generated
+  composition's GSAP CDN script.
+- Sculta is optional when using existing GLBs or procedural geometry.
 
-## Runtime boundary
+## Create the project
 
-OpenMausBot is the agent host and orchestration layer. It does not replace the video renderer. The repository's code creates the scene; HyperFrames renders frames and FFmpeg packages the MP4. The bot must have access to the repository and to a shell environment with the required executables. A project skill supplies instructions, not a remote execution bridge: if the bot runs in a Cloud box, install or mount the project and its dependencies in that box rather than assuming it can access the desktop host's files.
+Choose a unique lowercase project ID, such as `my-topic-001`. Obtain topic approval
+as described in the skill. Copy a template only when the destination does not
+exist, then replace its content.
 
-For a headless OpenMausBot server, install the engine CLIs and video prerequisites on the server host (or mount the repository and tools into the bot's execution environment). A bot's cloud/isolated computer cannot automatically see files on a separate desktop. Confirm the actual computer/workspace where its shell runs before scheduling unattended renders.
+```bash
+export PROJECT=my-topic-001
+test ! -e "content/projects/$PROJECT" && cp -R content/projects/sample-motion-001 "content/projects/$PROJECT"
+```
 
-## Current implementation status
+Edit the four files using `content/schemas/` and `content/capabilities.json`.
 
-- Existing: one working Rabies code-to-video composition; Sculta model build script; Three.js/GSAP scene; HyperFrames render script; FFmpeg poster extraction.
-- Added in this foundation milestone: project schemas, a dependency-free project validator, a sample project, and this OpenMausBot project skill.
-- Implemented as an initial MVP: a declarative Storyboard-to-Three.js compiler for procedural primitives and GLB assets, camera presets/motions, deterministic object motion and timed captions. It generates an isolated HyperFrames project under `dist/<project-id>/`.\n- Not yet implemented: full scene transition system, audio/TTS pipeline, character rigging, custom shader/material graph, production MCP server, and complete coverage of all schema enums. Runtime rendering still needs to be verified on a machine with the project dependencies installed.
+1. `research.json` records sources and verified claims. Check each source directly
+   and link each factual claim to source IDs. Keep uncertain claims out of narration.
+2. `story.json` sets the English hook, payoff, duration and timed beats. Link factual
+   beats to claim IDs. Story text is planning data and is not automatically
+   spoken or placed on screen.
+3. `storyboard.json` sets 1080×1920, 30 fps, scene times, camera, objects and
+   captions. Use non-overlapping scenes and match the story duration. Use short
+   captions, preferably `upper_safe`, and inspect their placement.
+4. `assets.json` lists procedural geometry or local GLBs with repository-relative
+   paths. Match object IDs to the manifest. See `glb-motion-001` for a GLB example.
 
-## Why this integration starts with a project skill
+Set `project_id` in research, story and storyboard to the folder name. The
+validator checks selected structural and cross-file rules. Review the schemas
+and data as well, since it is not a full JSON Schema validator.
 
-OpenMausBot supports project-local `.agents/skills` and custom MCP servers. The project skill is the smallest, least invasive integration: it gives the bot repository-specific instructions without adding a network service or coupling the renderer to OpenMausBot. A dedicated MCP server can be added later for typed operations such as validate, build-model, render and inspect-output, after those commands have stable interfaces.
+## Validate, compile and inspect
+
+Run from the root with `PROJECT` set as above.
+
+```bash
+npm run validate:project -- "content/projects/$PROJECT" --check-files
+```
+
+Compilation replaces `dist/$PROJECT`. Keep edits in the source project and
+preserve any existing generated files you need before compiling.
+
+```bash
+npm run compile:storyboard -- "content/projects/$PROJECT"
+cd "dist/$PROJECT"
+npx --yes hyperframes@0.10.56 check --safe-zone reels --json
+npx --yes hyperframes@0.10.56 snapshot --at 0,5,9 --no-end
+```
+
+Choose timestamps appropriate to the actual duration. For longer videos include
+each scene's start and midpoint. Open the PNGs at the paths printed by the CLI.
+Look for blank canvases, missing assets, clipped text, low contrast, overlap,
+incorrect framing and abrupt motion at scene boundaries. Adjust source JSON and
+compile again if needed.
+
+## Render and review
+
+From `dist/$PROJECT`, choose an unused output filename. The commands below assume
+`renders/$PROJECT.mp4` does not already exist. Stop if it does.
+
+```bash
+test ! -e "../../renders/$PROJECT.mp4" && npx --yes hyperframes@0.10.56 render -o "../../renders/$PROJECT.mp4" --workers 1
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of json "../../renders/$PROJECT.mp4"
+cd ../..
+```
+
+Confirm 1080×1920, 30 fps and the expected duration. Inspect the video and frames
+decoded from it, including scene boundaries. For example, from the repository root
+extract a frame into an unused temporary filename with
+`ffmpeg -n -ss 5 -i "renders/$PROJECT.mp4" -frames:v 1 /tmp/${PROJECT}-review.png`.
+Write `content/projects/$PROJECT/visual-review.md` with the output path, command,
+ffprobe result, reviewed timestamps, findings, and pass/fail. Record any issues
+and review again after changes.
+
+For videos over 15 seconds that tell a story, arrange licensed music and sound
+effects before delivery. The generic renderer outputs silence. A prepared,
+duration-matched audio mix can be attached with FFmpeg using a new output file.
+Listen to the result and record the audio source and license in the review.
+
+```bash
+ffmpeg -n -i "renders/$PROJECT.mp4" -i "/path/to/licensed-mix.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -shortest "renders/${PROJECT}-mixed.mp4"
+```
+
+## Recovery
+
+- Validation fails: fix the reported JSON fields, references or missing assets,
+  then validate again.
+- Browser or network fails: check Node, FFmpeg, Chrome and access to npm and the
+  GSAP CDN. Use `npx --yes hyperframes@0.10.56 doctor --json` for diagnostics.
+- Capture stalls: check available memory and retry with `--workers 1`. Use a new
+  output filename after a failed or partial render.
+- Visual issue: adjust asset transforms, camera preset or caption text in JSON,
+  recompile and inspect snapshots before rendering again.
+- Unsupported feature: consult the registry, use its fallback or write a
+  capability request with the ID, project, desired behavior and acceptance
+  example. Do not modify the engine for a content request.
+
+For a capability request, include the project ID, registry ID or missing feature,
+why the fallback is insufficient, and a small example of the expected result.
+
+See `docs/ROADMAP.md` for priorities and `docs/STORYBOARD-VERIFICATION.md` for
+locally verified examples.

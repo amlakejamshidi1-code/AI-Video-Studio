@@ -82,13 +82,15 @@ if (composition.width !== 1080 || composition.height !== 1920) errors.push("MVP 
 if (composition.fps !== 30) errors.push("MVP composition must be 30 fps");
 if (composition.duration_seconds !== duration) errors.push("story and storyboard durations must match");
 
-const sceneTypes = new Set(["hero_object", "scientific_process", "comparison", "reveal", "character", "text_only", "abstract_motion"]);
-const cameraPresets = new Set(["wide", "medium", "closeup", "hero_closeup", "top_down", "side", "orbit"]);
-const cameraMotions = new Set(["static", "slow_push_in", "pull_back", "orbit", "track", "pan", "tilt"]);
-const objectMotions = new Set(["none", "rotate_x", "rotate_y", "rotate_z", "move_forward", "move_backward", "pulse", "orbit", "fade_in"]);
-const geometries = new Set(["sphere", "box", "torus", "cone", "cylinder", "icosahedron", "torus_knot"]);
+const capabilities = JSON.parse(fs.readFileSync(path.join(ROOT, "content/capabilities.json"), "utf8")).capabilities;
+const values = (id) => new Set(capabilities.find((capability) => capability.id === id).values);
+const sceneTypes = values("scene_types");
+const cameraPresets = values("camera_presets");
+const cameraMotions = values("camera_motions");
+const objectMotions = values("object_motions");
+const geometries = values("geometry");
 const captionPositions = new Set(["upper_safe", "center", "lower_safe"]);
-const captionAnimations = new Set(["none", "fade_in", "fade_up", "fade_out", "scale_in"]);
+const captionAnimations = values("captions");
 const orderedScenes = [...(storyboard.scenes || [])].sort((a, b) => a.start - b.start);
 for (let index = 0; index < orderedScenes.length; index++) {
   const scene = orderedScenes[index];

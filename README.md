@@ -6,7 +6,7 @@
 
 ![پوستر ویدیوی «ترسناک‌ترین ویروس جهان»](renders/rabies-poster.jpg)
 
-> **ادامه‌ی کار با Codex:** قبل از هر تغییری، [`CODEX_HANDOFF.md`](CODEX_HANDOFF.md) را بخوان؛ وضعیت پیاده‌سازی، موارد تست‌نشده، اولویت بعدی و پرامپت شروع در آن ثبت شده است.
+> **تحویل پروژه:** وضعیت فعلی و چک‌لیست در [`CODEX_HANDOFF.md`](CODEX_HANDOFF.md)، راهنمای اجرا در [OpenMausBot](docs/OPENMAUSBOT.md) و قابلیت‌ها در [رجیستری JSON](content/capabilities.json) آمده‌اند.
 
 ## شروع سریع (انسان یا ایجنت)
 
