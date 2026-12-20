@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-motion-001",
+  "composition": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_seconds": 10,
+    "safe_zone": "reels"
+  },
+  "style": {
+    "id": "nextgen",
+    "background": "dark",
+    "palette": "blue-orange"
+  },
+  "scenes": [
+    {
+      "id": "scene-hero",
+      "type": "abstract_motion",
+      "start": 0,
+      "end": 10,
+      "asset_ids": [],
+      "camera": {
+        "preset": "hero_closeup",
+        "motion": "slow_push_in"
+      },
+      "objects": []
+    }
+  ]
+}
