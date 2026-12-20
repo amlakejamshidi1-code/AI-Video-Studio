@@ -1,4 +1,26 @@
 {
   "schema_version": "1.0.0",
-  "assets": []
+  "assets": [
+    {
+      "id": "hero-shape",
+      "type": "model",
+      "format": "procedural",
+      "path": "procedural/hero-shape",
+      "source": "generated_code",
+      "status": "ready",
+      "metadata": {
+        "geometry": "icosahedron",
+        "color": "#ff7a35",
+        "emissive": "#3d1200",
+        "emissive_intensity": 0.35,
+        "roughness": 0.28,
+        "metalness": 0.42,
+        "scale": [
+          1.15,
+          1.15,
+          1.15
+        ]
+      }
+    }
+  ]
 }
